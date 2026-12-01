@@ -1,0 +1,301 @@
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 · Session A — Pushing Back Diplomatically</title>
+<link rel="stylesheet" href="../style-advanced.css">
+<style>
+  :root {
+    --ink: #14262b;
+    --paper: #f6f1e4;
+    --card: #ffffff;
+    --teal: #0b5563;
+    --teal-soft: #d6ebec;
+    --amber: #f0a500;
+    --amber-soft: #fff0c2;
+    --rust: #b23a1e;
+    --line: #14262b;
+  }
+  body { font-family: 'Noto Sans', 'Open Sans', sans-serif; line-height: 1.7; background: var(--paper); color: var(--ink); }
+  .lesson { max-width: 1400px; margin: auto; padding: 1.5rem 1.25rem 4rem; }
+  .lesson section { margin-top: 2.75rem; }
+  .lesson h2 { font-size: 2.2rem; font-weight: 800; color: var(--teal); margin: 0 0 1rem; border-bottom: 4px solid var(--amber); padding-bottom: .35rem; display: inline-block; }
+  .lesson p { font-size: 1.35rem; margin: .4rem 0; }
+  .skill-box { background: var(--teal); color: #fff; border-radius: 14px; padding: 2rem 2.25rem; }
+  .skill-box .label { font-size: 1.25rem; font-weight: 700; color: var(--amber); }
+  .skill-box h1 { font-size: 2.8rem; font-weight: 800; margin: .2rem 0 .6rem; color: #fff; }
+  .skill-box p { font-size: 1.6rem; color: #fff; }
+  .grid { display: grid; gap: 1.25rem; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .card { background: var(--card); border: 3px solid var(--line); border-radius: 12px; padding: 1.25rem 1.5rem; }
+  .expr .en { font-size: 1.9rem; font-weight: 800; color: var(--teal); line-height: 1.35; }
+  .expr .es { font-size: 1.4rem; font-weight: 600; color: var(--rust); margin: .3rem 0 .6rem; }
+  .expr .ex { font-size: 1.3rem; background: var(--amber-soft); border-left: 6px solid var(--amber); padding: .6rem .9rem; border-radius: 6px; }
+  .say { cursor: pointer; border: 2px solid var(--teal); background: var(--teal-soft); color: var(--teal); font-size: 1.15rem; font-weight: 700; border-radius: 999px; padding: .25rem .9rem; margin-left: .6rem; vertical-align: middle; font-family: inherit; }
+  .say:hover, .say:focus-visible { background: var(--teal); color: #fff; outline: none; }
+  .dialogue { background: var(--card); border: 3px solid var(--line); border-radius: 12px; padding: 1rem 1.5rem; }
+  .line { display: flex; gap: 1rem; padding: .55rem 0; border-bottom: 2px dashed #c9c2ad; font-size: 1.4rem; }
+  .line:last-child { border-bottom: 0; }
+  .who { flex: 0 0 5.5rem; font-weight: 800; color: var(--teal); }
+  .who.b { color: var(--rust); }
+  .hl { font-weight: 700; background: var(--amber-soft); padding: 0 .2rem; border-radius: 4px; }
+  [data-tooltip] { position: relative; border-bottom: 3px dotted var(--rust); cursor: help; }
+  [data-tooltip]::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 280px; background: var(--ink); color: #fff; font-size: 1.1rem; font-weight: 500; line-height: 1.4; padding: .5rem .8rem; border-radius: 8px; opacity: 0; pointer-events: none; z-index: 20; white-space: normal; text-align: center; }
+  [data-tooltip]::before { content: ""; position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--ink); opacity: 0; pointer-events: none; z-index: 20; }
+  [data-tooltip]:hover::after, [data-tooltip]:hover::before, [data-tooltip]:focus::after, [data-tooltip]:focus::before { opacity: 1; }
+  .sit h3 { font-size: 1.6rem; font-weight: 800; margin: 0 0 .4rem; color: var(--teal); }
+  .sit .goal { margin-top: .6rem; background: var(--teal-soft); border-radius: 8px; padding: .5rem .9rem; font-size: 1.3rem; }
+  .sit .goal b { color: var(--teal); }
+  details.up { background: var(--card); border: 3px solid var(--line); border-radius: 12px; margin-bottom: .9rem; }
+  details.up summary { cursor: pointer; list-style: none; padding: .9rem 1.25rem; font-size: 1.4rem; display: flex; gap: .8rem; align-items: baseline; }
+  details.up summary::-webkit-details-marker { display: none; }
+  details.up summary::after { content: "▸ reveal"; margin-left: auto; font-size: 1.05rem; font-weight: 700; color: var(--teal); white-space: nowrap; }
+  details.up[open] summary::after { content: "▾ hide"; }
+  .reveal-all { cursor: pointer; border: 2px solid var(--teal); background: var(--teal); color: #fff; font: inherit; font-size: 1.1rem; font-weight: 700; border-radius: 999px; padding: .45rem 1rem; margin-top: .5rem; }
+  .reveal-all:hover, .reveal-all:focus-visible { background: var(--teal-soft); color: var(--teal); outline: none; }
+  .upgrade-category { margin-top: 1.5rem; }
+  .upgrade-category h3 { font-size: 1.6rem; color: var(--teal); margin: 0 0 .75rem; }
+  .upgrade-columns { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1.25rem; }
+  .upgrade-columns strong { font-size: 1rem; color: var(--rust); padding: 0 .5rem; }
+  .up { overflow: hidden; }
+  .upgrade-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding: .2rem 1.25rem .9rem; }
+  .might { color: var(--rust); font-weight: 600; }
+  .better { background: var(--teal); color: #fff; font-size: 1.25rem; font-weight: 700; padding: .8rem 1.25rem; border-radius: 8px; }
+  .better small { display: block; font-size: 1rem; font-weight: 400; color: var(--amber-soft); margin-top: .35rem; }
+  @media (max-width: 800px) {
+    .upgrade-columns, .upgrade-row { grid-template-columns: 1fr; }
+    .upgrade-columns { display: none; }
+  }
+  details.out { background: var(--card); border: 3px solid var(--line); border-radius: 12px; margin-bottom: 1rem; }
+  details.out summary { cursor: pointer; padding: 1rem 1.25rem; font-size: 1.6rem; font-weight: 700; color: var(--teal); }
+  details.out .sample { padding: .2rem 1.25rem 1.1rem; font-size: 1.35rem; border-top: 2px dashed #c9c2ad; }
+  .sample em { color: var(--rust); font-style: normal; font-weight: 700; }
+  @media (max-width: 800px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .skill-box h1 { font-size: 2rem; }
+    .skill-box p, .lesson p { font-size: 1.2rem; }
+    .lesson h2 { font-size: 1.7rem; }
+    .expr .en { font-size: 1.5rem; }
+    .line { flex-direction: column; gap: 0; font-size: 1.2rem; }
+    .who { flex: none; }
+    [data-tooltip]::after { max-width: 200px; font-size: 1rem; }
+    details.up summary { flex-wrap: wrap; font-size: 1.2rem; }
+    .better { font-size: 1.25rem; }
+  }
+
+.article-image-container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.article-image-container img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .article-image-container {
+        padding: 0 15px;
+        margin: 15px auto;
+    }
+    
+    .article-image-container img {
+        border-radius: 6px;
+    }
+}
+</style>
+
+
+
+<header class="header">
+  <div class="header-content">
+    <h1>📚 English Conversation with Elisa</h1>
+    <span class="level-badge">Advanced Level </span>
+    <div class="search-box">
+      <a href="../index-advanced.html" class="back-to-calendar-btn" style="
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+      ">Home</a>
+    </div>
+  </div>
+</header>
+    <div class="article-image-container">
+        <img src="https://www.science.org/cms/asset/3bdf98fe-b638-4b51-932b-68e89fc9d7ba/pushback_16x9.jpg" alt="Pushing Back — Intro" class="article-image">
+    </div>
+
+
+<main class="lesson">
+
+  <!-- 1. TODAY'S SKILL -->
+  <section class="skill-box" style="margin-top:0">
+    <div class="label">Pushing Back — Intro</div>
+    <h1>Pushing Back Diplomatically</h1>
+    <p>Today you will disagree, question an unrealistic request, and offer an alternative, all without sounding rude.</p>
+  </section>
+
+  <!-- 2. USEFUL EXPRESSIONS -->
+  <section>
+    <h2>Useful Expressions</h2>
+    <div class="grid grid-2">
+      <div class="card expr">
+        <div class="en">I see where you're coming from, but…<button class="say" data-say="I see where you're coming from, but">🔊</button></div>
+        <div class="es">Entiendo tu punto de vista, pero…</div>
+        <div class="ex">“I see where you're coming from, but I think Friday is too tight.”</div>
+      </div>
+      <div class="card expr">
+        <div class="en">I'm not sure that's going to work.<button class="say" data-say="I'm not sure that's going to work.">🔊</button></div>
+        <div class="es">No estoy seguro de que eso vaya a funcionar.</div>
+        <div class="ex">“Honestly, I'm not sure that's going to work with the people we have.”</div>
+      </div>
+      <div class="card expr">
+        <div class="en">I'm a bit worried that…<button class="say" data-say="I'm a bit worried that">🔊</button></div>
+        <div class="es">Me preocupa un poco que…</div>
+        <div class="ex">“I'm a bit worried that we're setting ourselves up to fail.”</div>
+      </div>
+      <div class="card expr">
+        <div class="en">What if we…?<button class="say" data-say="What if we">🔊</button></div>
+        <div class="es">¿Y si mejor…? / ¿Qué tal si…?</div>
+        <div class="ex">“What if we split it in two and send the first half on Friday?”</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MODEL DIALOGUE -->
+  <section>
+    <h2>Model Dialogue</h2>
+    <div class="dialogue">
+      <div class="line"><span class="who">Dana</span><span>Hey, so the client wants the full report by Thursday. Can you <span data-tooltip="make sure it happens / finish it">pull that off</span>?</span></div>
+      <div class="line"><span class="who b">Sam</span><span><span class="hl">I see where you're coming from, but</span> Thursday is really <span data-tooltip="muy justo, sin margen">tight</span>.</span></div>
+      <div class="line"><span class="who">Dana</span><span>I know, but they're <span data-tooltip="insisting / pushing hard">breathing down our necks</span>.</span></div>
+      <div class="line"><span class="who b">Sam</span><span><span class="hl">I'm not sure that's going to work.</span> We're still waiting on two numbers, and <span class="hl">I'm a bit worried that</span> we'll <span data-tooltip="hacer algo con prisa y mal">rush it</span> and get something wrong.</span></div>
+      <div class="line"><span class="who">Dana</span><span>Hmm. So what do you suggest?</span></div>
+      <div class="line"><span class="who b">Sam</span><span><span class="hl">What if we</span> send the main part Thursday and the rest on Monday?</span></div>
+      <div class="line"><span class="who">Dana</span><span>That could work. Let me <span data-tooltip="ver qué opina / hablar con ellos">run it by</span> them.</span></div>
+    </div>
+  </section>
+
+  <!-- 4. SITUATION CARDS -->
+  <section>
+    <h2>Situation Cards</h2>
+    <p>Pick a card. Use your own job as the context. Push back, then offer an alternative.</p>
+    <div class="grid grid-2" style="margin-top:1rem">
+      <div class="card sit">
+        <h3>The Impossible Deadline</h3>
+        <p>Your manager moves a deadline up by two days. Nobody asked you first, and your team is already stretched.</p>
+        <div class="goal"><b>Your goal:</b> Say it's not realistic, explain why, and propose something that works.</div>
+      </div>
+      <div class="card sit">
+        <h3>The Bad Idea in the Meeting</h3>
+        <p>A senior colleague proposes a plan you know has a hidden problem. Everyone is nodding.</p>
+        <div class="goal"><b>Your goal:</b> Disagree respectfully, in front of others, without making them lose face.</div>
+      </div>
+      <div class="card sit">
+        <h3>The “Quick Favor”</h3>
+        <p>A colleague from another team asks you for “a quick favor.” It will actually take half a day, and you have your own work.</p>
+        <div class="goal"><b>Your goal:</b> Say no to the full request, but stay helpful and keep the relationship good.</div>
+      </div>
+      <div class="card sit">
+        <h3>The Shortcut</h3>
+        <p>Your boss wants to skip a step to save time. You think it will cause bigger problems later.</p>
+        <div class="goal"><b>Your goal:</b> Raise your concern clearly, and suggest a safer way to save time.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. UPGRADE MENU -->
+  <section>
+    <h2>Upgrade Menu</h2>
+    <p>Open a line to compare the original with a more natural version.</p>
+    <button class="reveal-all" type="button" aria-expanded="true">Hide all</button>
+
+    <div class="upgrade-category">
+      <h3>📁 1. Softening — Take the edge off</h3>
+      <div class="upgrade-columns"><strong>❌ What you might say</strong><strong>✅ More natural</strong></div>
+      <details class="up" open=""><summary><span class="might">#1 “I don't agree.”</span></summary><div class="upgrade-row"><div class="might">❌ “I don't agree.”</div><div class="better">✅ “I see it a bit differently.”<small>💡 A flat “I don't agree” sounds blunt in English. Acknowledge, then turn.</small></div></div></details>
+      <details class="up" open=""><summary><span class="might">#2 “That's impossible.”</span></summary><div class="upgrade-row"><div class="might">❌ “That's impossible.”</div><div class="better">✅ “I'm not sure that's doable in that timeframe.”<small>💡 “I'm not sure” + a reason is much softer than “impossible.”</small></div></div></details>
+      <details class="up" open=""><summary><span class="might">#3 “We can't finish it for Friday.”</span></summary><div class="upgrade-row"><div class="might">❌ “We can't finish it for Friday.”</div><div class="better">✅ “We won't be able to get it done by Friday.”<small>💡 Deadline = by, not for. “Get it done” is more natural than “finish it.”</small></div></div></details>
+      <details class="up" open=""><summary><span class="might">#4 “No.”</span></summary><div class="upgrade-row"><div class="might">❌ “No.”</div><div class="better">✅ “I'd rather flag it now than later — it's not realistic.”<small>💡 Say you'd rather raise it early, then say no. Keeps the relationship.</small></div></div></details>
+    </div>
+
+    <div class="upgrade-category">
+      <h3>📁 2. Disagreeing without attacking</h3>
+      <div class="upgrade-columns"><strong>❌ What you might say</strong><strong>✅ More natural</strong></div>
+      <details class="up" open=""><summary><span class="might">#5 “You are wrong, that's not what I said.”</span></summary><div class="upgrade-row"><div class="might">❌ “You are wrong, that's not what I said.”</div><div class="better">✅ “I think there's been a bit of a misunderstanding.”<small>💡 Blame the situation, not the person.</small></div></div></details>
+      <details class="up" open=""><summary><span class="might">#6 “I have a problem with your idea.”</span></summary><div class="upgrade-row"><div class="might">❌ “I have a problem with your idea.”</div><div class="better">✅ “I have a few concerns about that approach.”<small>💡 “Concerns” is calmer than “problem.” “Idea” → “approach / plan.”</small></div></div></details>
+      <details class="up" open=""><summary><span class="might">#7 “Why do you want this?”</span></summary><div class="upgrade-row"><div class="might">❌ “Why do you want this?”</div><div class="better">✅ “Can you help me understand what's behind this?”<small>💡 A direct “why” can sound like an accusation.</small></div></div></details>
+      <details class="up" open=""><summary><span class="might">#8 “I am agree with you, but…”</span></summary><div class="upgrade-row"><div class="might">❌ “I am agree with you, but…”</div><div class="better">✅ “I agree with you up to a point, but…”<small>💡 “Agree” is a verb — no “am.” Also: “I'm with you on that, but…”</small></div></div></details>
+    </div>
+
+    <div class="upgrade-category">
+      <h3>📁 3. Saying no + offering an alternative</h3>
+      <div class="upgrade-columns"><strong>❌ What you might say</strong><strong>✅ More natural</strong></div>
+      <details class="up" open=""><summary><span class="might">#9 “I can't do that. Maybe you can ask someone else.”</span></summary><div class="upgrade-row"><div class="might">❌ “I can't do that. Maybe you can ask someone else.”</div><div class="better">✅ “I won't be able to take that on, but here's what I can do…”<small>💡 Say no, then offer something. “Take on” = accept responsibility for.</small></div></div></details>
+      <details class="up" open=""><summary><span class="might">#10 “Not my job.”</span></summary><div class="upgrade-row"><div class="might">❌ “Not my job.”</div><div class="better">✅ “I can help with X, but Y needs someone closer to it.”<small>💡 Draw the line, but stay helpful.</small></div></div></details>
+      <details class="up" open=""><summary><span class="might">#11 “Do it later.”</span></summary><div class="upgrade-row"><div class="might">❌ “Do it later.”</div><div class="better">✅ “Can we move it to next week and keep the quality?”<small>💡 Use a question to suggest a delay — and add a benefit.</small></div></div></details>
+      <details class="up" open=""><summary><span class="might">#12 “It's not possible for me.”</span></summary><div class="upgrade-row"><div class="might">❌ “It's not possible for me.”</div><div class="better">✅ “That's not going to work on my end.”<small>💡 “On my end” is a natural workplace phrase.</small></div></div></details>
+    </div>
+
+    <div class="upgrade-category">
+      <h3>📁 4. Spanish-speaker traps</h3>
+      <div class="upgrade-columns"><strong>❌ What you might say</strong><strong>✅ More natural</strong></div>
+      <details class="up" open=""><summary><span class="might">#13 “I have a doubt.”</span></summary><div class="upgrade-row"><div class="might">❌ “I have a doubt.”</div><div class="better">✅ “Quick question —” / “I'm not sure about one thing.”<small>💡 In English, “have a doubt” means you don't believe it. Use “quick question.” En español: “tengo una duda” ≠ “I have a doubt.”</small></div></div></details>
+      <details class="up" open=""><summary><span class="might">#14 “Can you repeat again?”</span></summary><div class="upgrade-row"><div class="might">❌ “Can you repeat again?”</div><div class="better">✅ “Sorry, can you say that again?”<small>💡 “Repeat” already means “again” — don't say both. No digas “repeat again.”</small></div></div></details>
+      <details class="up" open=""><summary><span class="might">#15 “For Friday” (deadline)</span></summary><div class="upgrade-row"><div class="might">❌ “For Friday” (deadline)</div><div class="better">✅ “by Friday”<small>💡 Deadlines take by, not for. Plazo = by, no for. (“I'm agree” is already in #8.)</small></div></div></details>
+    </div>
+  </section>
+
+  <!-- 6. SAY IT OUT LOUD -->
+  <section>
+    <h2>Say It Out Loud</h2>
+    <p>Answer each one out loud, in 20–30 seconds. These are next session's warm-up.</p>
+    <div style="margin-top:1rem">
+
+      <details class="out"><summary>1. A colleague asks for something that isn't realistic. What do you say?</summary>
+        <div class="sample">“I see where you're coming from, but <em>I'm not sure that's going to work</em> this week. <em>What if we</em> start with the most urgent part and do the rest next week?”</div></details>
+
+      <details class="out"><summary>2. You disagree with a plan in a meeting. How do you say it politely?</summary>
+        <div class="sample">“I see it a bit differently. <em>I'm a bit worried that</em> we're skipping a step that will cause problems later. Can we talk through the risks first?”</div></details>
+
+      <details class="out"><summary>3. Someone asks you for a “quick favor” that isn't quick. What do you say?</summary>
+        <div class="sample">“I'd love to help, but I won't be able to take that on right now. <em>What if I</em> look at it for 20 minutes and point you in the right direction?”</div></details>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+  function speakWord(word) {
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.9;
+    speechSynthesis.speak(utterance);
+  }
+  document.querySelectorAll('.say').forEach(function (btn) {
+    btn.addEventListener('click', function () { speechSynthesis.cancel(); speakWord(btn.dataset.say); });
+  });
+
+  const revealAllButton = document.querySelector('.reveal-all');
+  const upgradeItems = document.querySelectorAll('details.up');
+  revealAllButton.addEventListener('click', function () {
+    const shouldOpen = revealAllButton.getAttribute('aria-expanded') !== 'true';
+    upgradeItems.forEach(function (item) { item.open = shouldOpen; });
+    revealAllButton.setAttribute('aria-expanded', String(shouldOpen));
+    revealAllButton.textContent = shouldOpen ? 'Hide all' : 'Reveal all';
+  });
+</script>
+
