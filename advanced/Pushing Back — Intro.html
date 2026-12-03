@@ -52,25 +52,19 @@
   details.up summary::-webkit-details-marker { display: none; }
   details.up summary::after { content: "▸ reveal"; margin-left: auto; font-size: 1.05rem; font-weight: 700; color: var(--teal); white-space: nowrap; }
   details.up[open] summary::after { content: "▾ hide"; }
-  .reveal-all { cursor: pointer; border: 2px solid var(--teal); background: var(--teal); color: #fff; font: inherit; font-size: 1.1rem; font-weight: 700; border-radius: 999px; padding: .45rem 1rem; margin-top: .5rem; }
-  .reveal-all:hover, .reveal-all:focus-visible { background: var(--teal-soft); color: var(--teal); outline: none; }
-  .upgrade-category { margin-top: 1.5rem; }
-  .upgrade-category h3 { font-size: 1.6rem; color: var(--teal); margin: 0 0 .75rem; }
-  .upgrade-columns { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1.25rem; }
-  .upgrade-columns strong { font-size: 1rem; color: var(--rust); padding: 0 .5rem; }
-  .up { overflow: hidden; }
-  .upgrade-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding: .2rem 1.25rem .9rem; }
   .might { color: var(--rust); font-weight: 600; }
-  .better { background: var(--teal); color: #fff; font-size: 1.25rem; font-weight: 700; padding: .8rem 1.25rem; border-radius: 8px; }
-  .better small { display: block; font-size: 1rem; font-weight: 400; color: var(--amber-soft); margin-top: .35rem; }
-  @media (max-width: 800px) {
-    .upgrade-columns, .upgrade-row { grid-template-columns: 1fr; }
-    .upgrade-columns { display: none; }
-  }
+  .better { background: var(--teal); color: #fff; font-size: 1.5rem; font-weight: 700; padding: .8rem 1.25rem; border-radius: 0 0 8px 8px; }
+  .better small { display: block; font-size: 1.1rem; font-weight: 400; color: var(--amber-soft); margin-top: .2rem; }
   details.out { background: var(--card); border: 3px solid var(--line); border-radius: 12px; margin-bottom: 1rem; }
   details.out summary { cursor: pointer; padding: 1rem 1.25rem; font-size: 1.6rem; font-weight: 700; color: var(--teal); }
   details.out .sample { padding: .2rem 1.25rem 1.1rem; font-size: 1.35rem; border-top: 2px dashed #c9c2ad; }
   .sample em { color: var(--rust); font-style: normal; font-weight: 700; }
+  .cat { font-size: 1.8rem; font-weight: 800; margin: 1.8rem 0 .7rem; color: var(--teal); border-left: 8px solid var(--amber); padding-left: .8rem; }
+  .cat span { font-size: 1.2rem; font-weight: 600; color: var(--ink); opacity: .75; margin-left: .4rem; }
+  .toolbar { display: flex; gap: .8rem; margin: 1rem 0 .4rem; flex-wrap: wrap; }
+  .toolbar button { cursor: pointer; font-family: inherit; font-size: 1.3rem; font-weight: 700; padding: .5rem 1.4rem; border-radius: 999px; border: 3px solid var(--teal); background: #fff; color: var(--teal); }
+  .toolbar button:first-child { background: var(--teal); color: #fff; }
+  .toolbar button:hover, .toolbar button:focus-visible { outline: 3px solid var(--amber); }
   @media (max-width: 800px) {
     .grid-2 { grid-template-columns: 1fr; }
     .skill-box h1 { font-size: 2rem; }
@@ -81,6 +75,8 @@
     .who { flex: none; }
     [data-tooltip]::after { max-width: 200px; font-size: 1rem; }
     details.up summary { flex-wrap: wrap; font-size: 1.2rem; }
+    .cat { font-size: 1.4rem; }
+    .cat span { display: block; margin-left: 0; font-size: 1rem; }
     .better { font-size: 1.25rem; }
   }
 
@@ -219,42 +215,32 @@
   <!-- 5. UPGRADE MENU -->
   <section>
     <h2>Upgrade Menu</h2>
-    <p>Open a line to compare the original with a more natural version.</p>
-    <button class="reveal-all" type="button" aria-expanded="true">Hide all</button>
-
-    <div class="upgrade-category">
-      <h3>📁 1. Softening — Take the edge off</h3>
-      <div class="upgrade-columns"><strong>❌ What you might say</strong><strong>✅ More natural</strong></div>
-      <details class="up" open=""><summary><span class="might">#1 “I don't agree.”</span></summary><div class="upgrade-row"><div class="might">❌ “I don't agree.”</div><div class="better">✅ “I see it a bit differently.”<small>💡 A flat “I don't agree” sounds blunt in English. Acknowledge, then turn.</small></div></div></details>
-      <details class="up" open=""><summary><span class="might">#2 “That's impossible.”</span></summary><div class="upgrade-row"><div class="might">❌ “That's impossible.”</div><div class="better">✅ “I'm not sure that's doable in that timeframe.”<small>💡 “I'm not sure” + a reason is much softer than “impossible.”</small></div></div></details>
-      <details class="up" open=""><summary><span class="might">#3 “We can't finish it for Friday.”</span></summary><div class="upgrade-row"><div class="might">❌ “We can't finish it for Friday.”</div><div class="better">✅ “We won't be able to get it done by Friday.”<small>💡 Deadline = by, not for. “Get it done” is more natural than “finish it.”</small></div></div></details>
-      <details class="up" open=""><summary><span class="might">#4 “No.”</span></summary><div class="upgrade-row"><div class="might">❌ “No.”</div><div class="better">✅ “I'd rather flag it now than later — it's not realistic.”<small>💡 Say you'd rather raise it early, then say no. Keeps the relationship.</small></div></div></details>
+    <p>Teacher: click a line to check one at a time, or use the buttons to open everything.</p>
+    <div class="toolbar">
+      <button type="button" id="revealAll">Reveal all</button>
+      <button type="button" id="hideAll">Hide all</button>
     </div>
-
-    <div class="upgrade-category">
-      <h3>📁 2. Disagreeing without attacking</h3>
-      <div class="upgrade-columns"><strong>❌ What you might say</strong><strong>✅ More natural</strong></div>
-      <details class="up" open=""><summary><span class="might">#5 “You are wrong, that's not what I said.”</span></summary><div class="upgrade-row"><div class="might">❌ “You are wrong, that's not what I said.”</div><div class="better">✅ “I think there's been a bit of a misunderstanding.”<small>💡 Blame the situation, not the person.</small></div></div></details>
-      <details class="up" open=""><summary><span class="might">#6 “I have a problem with your idea.”</span></summary><div class="upgrade-row"><div class="might">❌ “I have a problem with your idea.”</div><div class="better">✅ “I have a few concerns about that approach.”<small>💡 “Concerns” is calmer than “problem.” “Idea” → “approach / plan.”</small></div></div></details>
-      <details class="up" open=""><summary><span class="might">#7 “Why do you want this?”</span></summary><div class="upgrade-row"><div class="might">❌ “Why do you want this?”</div><div class="better">✅ “Can you help me understand what's behind this?”<small>💡 A direct “why” can sound like an accusation.</small></div></div></details>
-      <details class="up" open=""><summary><span class="might">#8 “I am agree with you, but…”</span></summary><div class="upgrade-row"><div class="might">❌ “I am agree with you, but…”</div><div class="better">✅ “I agree with you up to a point, but…”<small>💡 “Agree” is a verb — no “am.” Also: “I'm with you on that, but…”</small></div></div></details>
-    </div>
-
-    <div class="upgrade-category">
-      <h3>📁 3. Saying no + offering an alternative</h3>
-      <div class="upgrade-columns"><strong>❌ What you might say</strong><strong>✅ More natural</strong></div>
-      <details class="up" open=""><summary><span class="might">#9 “I can't do that. Maybe you can ask someone else.”</span></summary><div class="upgrade-row"><div class="might">❌ “I can't do that. Maybe you can ask someone else.”</div><div class="better">✅ “I won't be able to take that on, but here's what I can do…”<small>💡 Say no, then offer something. “Take on” = accept responsibility for.</small></div></div></details>
-      <details class="up" open=""><summary><span class="might">#10 “Not my job.”</span></summary><div class="upgrade-row"><div class="might">❌ “Not my job.”</div><div class="better">✅ “I can help with X, but Y needs someone closer to it.”<small>💡 Draw the line, but stay helpful.</small></div></div></details>
-      <details class="up" open=""><summary><span class="might">#11 “Do it later.”</span></summary><div class="upgrade-row"><div class="might">❌ “Do it later.”</div><div class="better">✅ “Can we move it to next week and keep the quality?”<small>💡 Use a question to suggest a delay — and add a benefit.</small></div></div></details>
-      <details class="up" open=""><summary><span class="might">#12 “It's not possible for me.”</span></summary><div class="upgrade-row"><div class="might">❌ “It's not possible for me.”</div><div class="better">✅ “That's not going to work on my end.”<small>💡 “On my end” is a natural workplace phrase.</small></div></div></details>
-    </div>
-
-    <div class="upgrade-category">
-      <h3>📁 4. Spanish-speaker traps</h3>
-      <div class="upgrade-columns"><strong>❌ What you might say</strong><strong>✅ More natural</strong></div>
-      <details class="up" open=""><summary><span class="might">#13 “I have a doubt.”</span></summary><div class="upgrade-row"><div class="might">❌ “I have a doubt.”</div><div class="better">✅ “Quick question —” / “I'm not sure about one thing.”<small>💡 In English, “have a doubt” means you don't believe it. Use “quick question.” En español: “tengo una duda” ≠ “I have a doubt.”</small></div></div></details>
-      <details class="up" open=""><summary><span class="might">#14 “Can you repeat again?”</span></summary><div class="upgrade-row"><div class="might">❌ “Can you repeat again?”</div><div class="better">✅ “Sorry, can you say that again?”<small>💡 “Repeat” already means “again” — don't say both. No digas “repeat again.”</small></div></div></details>
-      <details class="up" open=""><summary><span class="might">#15 “For Friday” (deadline)</span></summary><div class="upgrade-row"><div class="might">❌ “For Friday” (deadline)</div><div class="better">✅ “by Friday”<small>💡 Deadlines take by, not for. Plazo = by, no for. (“I'm agree” is already in #8.)</small></div></div></details>
+    <div>
+    <h3 class="cat">Softening <span>— say it softer</span></h3>
+      <details class="up"><summary><span class="might">“That's impossible.”</span></summary>
+        <div class="better">“I'm not sure that's doable in that timeframe.” <small>Soften with “I'm not sure” + a reason.</small></div></details>
+      <details class="up"><summary><span class="might">“I have a problem with your idea.”</span></summary>
+        <div class="better">“I have a few concerns about that approach.” <small>“Concerns” is calmer than “problem.” Also: “idea” → “approach / plan.”</small></div></details>
+    <h3 class="cat">Disagreeing without attacking <span>— disagree with the idea, not the person</span></h3>
+      <details class="up"><summary><span class="might">“I don't agree.”</span></summary>
+        <div class="better">“I see it a bit differently.” <small>Softer. “I don't agree” sounds blunt in English.</small></div></details>
+      <details class="up"><summary><span class="might">“You are wrong, that's not what I said.”</span></summary>
+        <div class="better">“I think there's been a bit of a misunderstanding.” <small>Blame the situation, not the person.</small></div></details>
+    <h3 class="cat">Saying no + offering an alternative <span>— close the door, open a window</span></h3>
+      <details class="up"><summary><span class="might">“I can't do that. Maybe you can ask someone else.”</span></summary>
+        <div class="better">“I won't be able to take that on, but here's what I can do…” <small>Say no, then offer something. <em>Take on</em> = accept responsibility for.</small></div></details>
+      <details class="up"><summary><span class="might">“I can't do it today.”</span></summary>
+        <div class="better">“I can't get to it today, but I could have it for you by tomorrow morning.” <small><em>Get to</em> = find time to do it. Always attach a new option.</small></div></details>
+    <h3 class="cat">Spanish-speaker traps <span>— literal translations to avoid</span></h3>
+      <details class="up"><summary><span class="might">“I am agree with you, but…”</span></summary>
+        <div class="better">“I agree with you up to a point, but…” <small>No “am”: agree is a verb. Also: “I'm with you on that, but…”</small></div></details>
+      <details class="up"><summary><span class="might">“We can't finish it for Friday.”</span></summary>
+        <div class="better">“We won't be able to get it done by Friday.” <small>Deadline = by, not for. “Get it done” is more natural than “finish it.”</small></div></details>
     </div>
   </section>
 
@@ -288,14 +274,11 @@
   document.querySelectorAll('.say').forEach(function (btn) {
     btn.addEventListener('click', function () { speechSynthesis.cancel(); speakWord(btn.dataset.say); });
   });
-
-  const revealAllButton = document.querySelector('.reveal-all');
-  const upgradeItems = document.querySelectorAll('details.up');
-  revealAllButton.addEventListener('click', function () {
-    const shouldOpen = revealAllButton.getAttribute('aria-expanded') !== 'true';
-    upgradeItems.forEach(function (item) { item.open = shouldOpen; });
-    revealAllButton.setAttribute('aria-expanded', String(shouldOpen));
-    revealAllButton.textContent = shouldOpen ? 'Hide all' : 'Reveal all';
+  document.getElementById('revealAll').addEventListener('click', function () {
+    document.querySelectorAll('details.up').forEach(function (d) { d.open = true; });
+  });
+  document.getElementById('hideAll').addEventListener('click', function () {
+    document.querySelectorAll('details.up').forEach(function (d) { d.open = false; });
   });
 </script>
 
