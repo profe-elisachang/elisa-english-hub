@@ -1,0 +1,290 @@
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 · Session B — Pushing Back Diplomatically</title>
+<link rel="stylesheet" href="../style-advanced.css">
+<style>
+  :root {
+    --ink: #1f2a1a;
+    --sand: #f3ede2;
+    --card: #ffffff;
+    --olive: #3d5a27;
+    --sage: #e0ebd2;
+    --tomato: #c8401f;
+    --gold-soft: #fbe9c6;
+    --gold: #d99a1c;
+  }
+  body { font-family: 'Noto Sans', 'Open Sans', sans-serif; line-height: 1.7; background: var(--sand); color: var(--ink); }
+  .lesson { max-width: 1400px; margin: auto; padding: 1.5rem 1.25rem 4rem; }
+  .lesson section { margin-top: 2.75rem; }
+  .lesson h2 { font-size: 2.2rem; font-weight: 800; color: var(--olive); margin: 0 0 1rem; border-bottom: 4px solid var(--tomato); padding-bottom: .35rem; display: inline-block; }
+  .lesson p { font-size: 1.35rem; margin: .4rem 0; }
+  .skill-box { background: var(--olive); color: #fff; border-radius: 14px; padding: 2rem 2.25rem; }
+  .skill-box .label { font-size: 1.25rem; font-weight: 700; color: var(--gold-soft); }
+  .skill-box h1 { font-size: 2.8rem; font-weight: 800; margin: .2rem 0 .6rem; color: #fff; }
+  .skill-box p { font-size: 1.6rem; color: #fff; }
+  .warm { margin-top: 1rem; background: #fff; color: var(--ink); border-radius: 10px; padding: .8rem 1.2rem; font-size: 1.35rem; }
+  .warm b { color: var(--tomato); }
+  .grid { display: grid; gap: 1.25rem; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .card { background: var(--card); border: 3px solid var(--ink); border-radius: 12px; padding: 1.25rem 1.5rem; }
+  .expr .en { font-size: 1.9rem; font-weight: 800; color: var(--olive); line-height: 1.35; }
+  .expr .es { font-size: 1.4rem; font-weight: 600; color: var(--tomato); margin: .3rem 0 .6rem; }
+  .expr .ex { font-size: 1.3rem; background: var(--gold-soft); border-left: 6px solid var(--gold); padding: .6rem .9rem; border-radius: 6px; }
+  .say { cursor: pointer; border: 2px solid var(--olive); background: var(--sage); color: var(--olive); font-size: 1.15rem; font-weight: 700; border-radius: 999px; padding: .25rem .9rem; margin-left: .6rem; vertical-align: middle; font-family: inherit; }
+  .say:hover, .say:focus-visible { background: var(--olive); color: #fff; outline: none; }
+  .dialogue { background: var(--card); border: 3px solid var(--ink); border-radius: 12px; padding: 1rem 1.5rem; }
+  .line { display: flex; gap: 1rem; padding: .55rem 0; border-bottom: 2px dashed #c4bca6; font-size: 1.4rem; }
+  .line:last-child { border-bottom: 0; }
+  .who { flex: 0 0 5.5rem; font-weight: 800; color: var(--olive); }
+  .who.b { color: var(--tomato); }
+  .hl { font-weight: 700; background: var(--gold-soft); padding: 0 .2rem; border-radius: 4px; }
+  [data-tooltip] { position: relative; border-bottom: 3px dotted var(--tomato); cursor: help; }
+  [data-tooltip]::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 280px; background: var(--ink); color: #fff; font-size: 1.1rem; font-weight: 500; line-height: 1.4; padding: .5rem .8rem; border-radius: 8px; opacity: 0; pointer-events: none; z-index: 20; white-space: normal; text-align: center; }
+  [data-tooltip]::before { content: ""; position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--ink); opacity: 0; pointer-events: none; z-index: 20; }
+  [data-tooltip]:hover::after, [data-tooltip]:hover::before, [data-tooltip]:focus::after, [data-tooltip]:focus::before { opacity: 1; }
+  .sit h3 { font-size: 1.6rem; font-weight: 800; margin: 0 0 .4rem; color: var(--olive); }
+  .sit .goal { margin-top: .6rem; background: var(--sage); border-radius: 8px; padding: .5rem .9rem; font-size: 1.3rem; }
+  .sit .goal b { color: var(--olive); }
+  details.up { background: var(--card); border: 3px solid var(--ink); border-radius: 12px; margin-bottom: .9rem; }
+  details.up summary { cursor: pointer; list-style: none; padding: .9rem 1.25rem; font-size: 1.4rem; display: flex; gap: .8rem; align-items: baseline; }
+  details.up summary::-webkit-details-marker { display: none; }
+  details.up summary::after { content: "▸ reveal"; margin-left: auto; font-size: 1.05rem; font-weight: 700; color: var(--olive); white-space: nowrap; }
+  details.up[open] summary::after { content: "▾ hide"; }
+  .might { color: var(--tomato); font-weight: 600; }
+  .better { background: var(--olive); color: #fff; font-size: 1.5rem; font-weight: 700; padding: .8rem 1.25rem; border-radius: 0 0 8px 8px; }
+  .better small { display: block; font-size: 1.1rem; font-weight: 400; color: var(--gold-soft); margin-top: .2rem; }
+  details.out { background: var(--card); border: 3px solid var(--ink); border-radius: 12px; margin-bottom: 1rem; }
+  details.out summary { cursor: pointer; padding: 1rem 1.25rem; font-size: 1.6rem; font-weight: 700; color: var(--olive); }
+  details.out .sample { padding: .2rem 1.25rem 1.1rem; font-size: 1.35rem; border-top: 2px dashed #c4bca6; }
+  .sample em { color: var(--tomato); font-style: normal; font-weight: 700; }
+  .cat { font-size: 1.8rem; font-weight: 800; margin: 1.8rem 0 .7rem; color: var(--olive); border-left: 8px solid var(--tomato); padding-left: .8rem; }
+  .cat span { font-size: 1.2rem; font-weight: 600; color: var(--ink); opacity: .75; margin-left: .4rem; }
+  .toolbar { display: flex; gap: .8rem; margin: 1rem 0 .4rem; flex-wrap: wrap; }
+  .toolbar button { cursor: pointer; font-family: inherit; font-size: 1.3rem; font-weight: 700; padding: .5rem 1.4rem; border-radius: 999px; border: 3px solid var(--olive); background: #fff; color: var(--olive); }
+  .toolbar button:first-child { background: var(--olive); color: #fff; }
+  .toolbar button:hover, .toolbar button:focus-visible { outline: 3px solid var(--tomato); }
+  .tip { margin-top: 1rem; background: var(--sage); border-left: 6px solid var(--olive); border-radius: 6px; padding: .7rem 1rem; font-size: 1.2rem; }
+  .tip b { color: var(--olive); }
+  .tip ul { margin: .3rem 0 0; padding-left: 1.3rem; }
+  .tip li { margin: .15rem 0; }
+  .tip .say { font-size: 1rem; padding: .1rem .6rem; margin-left: .4rem; }
+  @media (max-width: 800px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .skill-box h1 { font-size: 2rem; }
+    .skill-box p, .lesson p, .warm { font-size: 1.2rem; }
+    .lesson h2 { font-size: 1.7rem; }
+    .expr .en { font-size: 1.5rem; }
+    .line { flex-direction: column; gap: 0; font-size: 1.2rem; }
+    .who { flex: none; }
+    [data-tooltip]::after { max-width: 200px; font-size: 1rem; }
+    details.up summary { flex-wrap: wrap; font-size: 1.2rem; }
+    .cat { font-size: 1.4rem; }
+    .cat span { display: block; margin-left: 0; font-size: 1rem; }
+    .better { font-size: 1.25rem; }
+  }
+
+.article-image-container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.article-image-container img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .article-image-container {
+        padding: 0 15px;
+        margin: 15px auto;
+    }
+    
+    .article-image-container img {
+        border-radius: 6px;
+    }
+}
+</style>
+
+
+
+<header class="header">
+  <div class="header-content">
+    <h1>📚 English Conversation with Elisa</h1>
+    <span class="level-badge">Advanced Level </span>
+    <div class="search-box">
+      <a href="../index-advanced.html" class="back-to-calendar-btn" style="
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+      ">Home</a>
+    </div>
+  </div>
+</header>
+    <div class="article-image-container">
+        <img src="https://www.truthweb.news/wp-content/uploads/2026/01/2026010802265169.jpg" alt="Pushing Back: Tougher Situations" class="article-image">
+    </div>
+
+
+<main class="lesson">
+
+  <!-- 1. TODAY'S SKILL -->
+  <section class="skill-box" style="margin-top:0">
+    <div class="label">Pushing Back: Tougher Situations</div>
+    <h1>Pushing Back Diplomatically</h1>
+    <p>Today you will push back in tougher situations: with people above you, with clients, and when you disagree in public.</p>
+    <div class="warm"><b>Warm-up:</b> Answer last session's three “Say It Out Loud” questions. Then try them again with a different situation.</div>
+  </section>
+
+  <!-- 2. USEFUL EXPRESSIONS -->
+  <section>
+    <h2>Useful Expressions</h2>
+    <p>Two new ones. Use them together with last session's expressions.</p>
+    <div class="grid grid-2" style="margin-top:1rem">
+      <div class="card expr">
+        <div class="en">Let me play devil's advocate for a second.<button class="say" data-say="Let me play devil's advocate for a second.">🔊</button></div>
+        <div class="es">Déjame hacer de abogado del diablo un momento.</div>
+        <div class="ex">“Let me play devil's advocate for a second: what if the client says no?”</div>
+        <div class="tip"><b>💡 In international meetings:</b> “Devil's advocate” is like Spanish <i>abogado del diablo</i>, but many people won't know it. Simpler options:
+          <ul>
+            <li>Have we thought about what happens if…?<button class="say" data-say="Have we thought about what happens if">🔊</button></li>
+            <li>Can I raise one concern?<button class="say" data-say="Can I raise one concern?">🔊</button></li>
+            <li>Just to be safe, what if…?<button class="say" data-say="Just to be safe, what if">🔊</button></li>
+            <li>One thing I'm wondering about is…<button class="say" data-say="One thing I'm wondering about is">🔊</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card expr">
+        <div class="en">I'd be more comfortable if we…<button class="say" data-say="I'd be more comfortable if we">🔊</button></div>
+        <div class="es">Me sentiría más tranquilo si…</div>
+        <div class="ex">“I'd be more comfortable if we double-checked the numbers first.”</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MODEL DIALOGUE -->
+  <section>
+    <h2>Model Dialogue</h2>
+    <div class="dialogue">
+      <div class="line"><span class="who">Leo</span><span>Okay, so I told the client we'd have everything ready by Monday. They were really happy.</span></div>
+      <div class="line"><span class="who b">Ana</span><span>Oh. <span class="hl">I see where you're coming from, but</span> we haven't even <span data-tooltip="confirmed it with the team / agreed on it">signed off on</span> that date.</span></div>
+      <div class="line"><span class="who">Leo</span><span>I know, I know. I just didn't want to <span data-tooltip="make them look bad / leave them with nothing">leave them hanging</span>.</span></div>
+      <div class="line"><span class="who b">Ana</span><span><span class="hl">Let me play devil's advocate for a second.</span> What happens if we miss Monday?</span></div>
+      <div class="line"><span class="who">Leo</span><span>Then we look bad. Really bad.</span></div>
+      <div class="line"><span class="who b">Ana</span><span>Right. <span class="hl">I'd be more comfortable if we</span> told them “Monday, <span data-tooltip="si todo sale bien / sin imprevistos">pending</span> final checks,” and <span class="hl">I'm not sure</span> we can promise more than that.</span></div>
+      <div class="line"><span class="who">Leo</span><span>Fair enough. I'll <span data-tooltip="send a message to correct / clarify what I said">follow up with them</span> this afternoon.</span></div>
+    </div>
+  </section>
+
+  <!-- 4. SITUATION CARDS -->
+  <section>
+    <h2>Situation Cards</h2>
+    <p>Pick a card. Use your own job as the context. Push back, explain your concern, and offer an alternative.</p>
+    <div class="grid grid-2" style="margin-top:1rem">
+      <div class="card sit">
+        <h3>The Overpromise</h3>
+        <p>A colleague promised a customer something your team can't deliver. Now they expect you to “make it happen.”</p>
+        <div class="goal"><b>Your goal:</b> Push back on the promise without blaming your colleague, and find a realistic way forward.</div>
+      </div>
+      <div class="card sit">
+        <h3>The Pile-On</h3>
+        <p>Your boss keeps adding urgent tasks. Everything is “top priority,” and you are already behind.</p>
+        <div class="goal"><b>Your goal:</b> Say you can't do it all, without sounding like you're complaining. Ask what matters most.</div>
+      </div>
+      <div class="card sit">
+        <h3>The Demanding Customer</h3>
+        <p>An important customer wants a rush job, a lower price, and no changes to quality. Your manager says “keep them happy.”</p>
+        <div class="goal"><b>Your goal:</b> Push back politely on at least one demand, and keep the relationship strong.</div>
+      </div>
+      <div class="card sit">
+        <h3>The Unfair Feedback</h3>
+        <p>Someone criticizes your work in front of others. You think the criticism is not fair, or they don't have the full picture.</p>
+        <div class="goal"><b>Your goal:</b> Defend your work calmly, correct the facts, and stay professional.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. UPGRADE MENU -->
+  <section>
+    <h2>Upgrade Menu</h2>
+    <p>Teacher: click a line to check one at a time, or use the buttons to open everything.</p>
+    <div class="toolbar">
+      <button type="button" id="revealAll">Reveal all</button>
+      <button type="button" id="hideAll">Hide all</button>
+    </div>
+    <div>
+    <h3 class="cat">Softening <span>— say it softer</span></h3>
+      <details class="up"><summary><span class="might">“It will not be good for the client.”</span></summary>
+        <div class="better">“I'm worried this might not work out well for the client.” <small>Turn a firm prediction into a concern. “Might” leaves room for a reply.</small></div></details>
+      <details class="up"><summary><span class="might">“We have to talk about this.”</span></summary>
+        <div class="better">“Can we talk this through before we decide?” <small>A question sounds softer than “have to.” <em>Talk (it) through</em> = discuss carefully.</small></div></details>
+    <h3 class="cat">Disagreeing without attacking <span>— disagree with the idea, not the person</span></h3>
+      <details class="up"><summary><span class="might">“You promised something we can't do.”</span></summary>
+        <div class="better">“It sounds like the timeline got a bit ahead of us.” <small>Blame the situation, not the person.</small></div></details>
+      <details class="up"><summary><span class="might">“Your criticism is not fair.”</span></summary>
+        <div class="better">“I'd like to add some context, because I think a few things are missing.” <small>Correct the facts calmly, without saying “you're wrong.”</small></div></details>
+    <h3 class="cat">Saying no + offering an alternative <span>— close the door, open a window</span></h3>
+      <details class="up"><summary><span class="might">“I can't do anything new, I'm too busy.”</span></summary>
+        <div class="better">“I can't take on anything new right now. What should I put on hold?” <small><em>Put on hold</em> = pause. Pass the priority decision back to them.</small></div></details>
+      <details class="up"><summary><span class="might">“We can't do the discount and the rush.”</span></summary>
+        <div class="better">“We can do the rush or the discount, but not both. Which matters more to you?” <small>Offer a choice, not a flat no.</small></div></details>
+    <h3 class="cat">Spanish-speaker traps <span>— literal translations to avoid</span></h3>
+      <details class="up"><summary><span class="might">“I'm worried for the deadline.”</span></summary>
+        <div class="better">“I'm worried about the deadline.” <small>Worried about, not for.</small></div></details>
+      <details class="up"><summary><span class="might">“Actually, we are working on three projects.”</span></summary>
+        <div class="better">“Right now, we're juggling three projects.” <small>False friend: <em>actually</em> = en realidad, not actualmente. <em>Juggle</em> = manage many things at once.</small></div></details>
+    </div>
+  </section>
+
+  <!-- 6. SAY IT OUT LOUD -->
+  <section>
+    <h2>Say It Out Loud</h2>
+    <p>Answer each one out loud, in 20–30 seconds. These are next session's warm-up.</p>
+    <div style="margin-top:1rem">
+
+      <details class="out"><summary>1. A coworker wants to rush a decision. How do you slow things down politely?</summary>
+        <div class="sample">“<em>Let me play devil's advocate for a second.</em> What happens if this goes wrong? <em>I'd be more comfortable if we</em> took one more day to check.”</div></details>
+
+      <details class="out"><summary>2. Your boss gives you a new task when you're already overloaded. What do you say?</summary>
+        <div class="sample">“I see where you're coming from, but <em>I'm a bit worried that</em> I can't do this well on top of everything else. Which one should I focus on first?”</div></details>
+
+      <details class="out"><summary>3. Tell me about a time you pushed back at work. What did you say, and how did it go?</summary>
+        <div class="sample">“Last month my manager wanted a report in two days. I told him <em>I'm not sure that's going to work</em>. <em>What if we</em> gave the main numbers first? He agreed.”</div></details>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+  function speakWord(word) {
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.9;
+    speechSynthesis.speak(utterance);
+  }
+  document.querySelectorAll('.say').forEach(function (btn) {
+    btn.addEventListener('click', function () { speechSynthesis.cancel(); speakWord(btn.dataset.say); });
+  });
+  document.getElementById('revealAll').addEventListener('click', function () {
+    document.querySelectorAll('details.up').forEach(function (d) { d.open = true; });
+  });
+  document.getElementById('hideAll').addEventListener('click', function () {
+    document.querySelectorAll('details.up').forEach(function (d) { d.open = false; });
+  });
+</script>
+
