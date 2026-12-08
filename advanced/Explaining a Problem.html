@@ -21,11 +21,16 @@ h2{font-size:2.1rem;font-weight:800;line-height:1.25;margin:0 0 .4rem;color:var(
 .skill{background:var(--sea);color:#fff;border-radius:16px;padding:1.6rem 1.8rem}
 .skill .tag{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;padding:.1rem .9rem;border-radius:999px;font-size:1rem}
 .skill p{font-size:1.7rem;font-weight:700;line-height:1.5;margin:.7rem 0 1rem}
-.steps3{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-bottom:1.2rem}
+.steps3{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-bottom:0}
 .steps3 div{background:#fff;color:var(--ink);border-radius:10px;padding:.7rem 1rem;font-weight:700;font-size:1.2rem}
 .steps3 span{display:block;font-weight:500;font-size:1rem;color:#34505e}
-.plan{display:flex;flex-wrap:wrap;gap:.6rem}
-.plan span{background:var(--sky);color:var(--ink);border-radius:8px;padding:.3rem .8rem;font-size:1rem;font-weight:600}
+.ladder h3{margin:0 0 .2rem;font-size:1.4rem;font-weight:800;color:var(--sea)}
+.rung{display:flex;gap:.7rem;align-items:center;border-radius:10px;padding:.5rem .8rem;margin-top:.6rem}
+.rung b{flex:none;min-width:5.4rem;font-size:1.05rem}
+.rung span{flex:1;font-size:1.15rem}
+.r1{background:var(--sky)}
+.r2{background:#fdeebd}
+.r3{background:#f3cfc4}
 .lab{font-weight:800;color:var(--sun-d)}
 .goal{background:var(--sky);border-radius:8px;padding:.5rem .8rem;margin:.6rem 0}
 details{margin-top:.6rem}
@@ -118,25 +123,20 @@ h2{font-size:1.7rem}
   </div>
 </header>
     <div class="article-image-container">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStysat06q8hofkoHdhbQLVfXHcSS4Id2AfELb_rr4Au4n4pg3h5Ch0ZA&s=10" alt="Explaining a Problem " class="article-image">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSveyNKWcioIzgPXhs_Fo6KBQkSX-vS4Yde2KXfpFY9-g&s=10" alt="Explaining a Problem " class="article-image">
     </div>
 
 
 <main class="container">
 
 <section id="skill" style="margin-top:0">
-  <div class="skill"><span class="tag">Explaining a Problem Clearly</span><p>Today you will explain a problem clearly in about 30 seconds, so the other person knows what happened, why it matters, and what you need.</p>
+  <div class="skill">
+    <span class="tag">Week 2, Session A</span>
+    <p>Today you will explain a problem clearly in about 30 seconds, so the other person knows what happened, why it matters, and what you need.</p>
     <div class="steps3">
       <div>What happened<span>the short version</span></div>
       <div>What it affects<span>the knock-on effect</span></div>
       <div>What I need<span>one clear ask</span></div>
-    </div>
-    <div class="plan">
-      <span>Your real case from this week</span>
-      <span>Task 1</span>
-      <span>Upgrade</span>
-      <span>Task 2: Switch It</span>
-      <span>Free talk</span>
     </div>
   </div>
 </section>
@@ -149,37 +149,21 @@ h2{font-size:1.7rem}
       <h3>The Late Report</h3>
       <p>Something you owe your manager is going to be two days late because the information you needed arrived wrong.</p>
       <div class="goal"><span class="lab">Your goal:</span> Explain what happened and what it affects. Then ask for what you need.</div>
-      <details><summary>Elisa says (the Twist)</summary><ul>
-        <li>“Two days? That doesn’t work for me.”</li>
-        <li>“Why am I only hearing this now?”</li>
-        <li>“So what exactly do you need from me?”</li></ul></details>
     </div>
     <div class="card">
       <h3>The Confused Colleague</h3>
       <p>Someone from another department keeps asking why their request is stuck. You know the reason, but it’s a step they can’t see.</p>
       <div class="goal"><span class="lab">Your goal:</span> Explain the process problem simply, without jargon and without sounding defensive.</div>
-      <details><summary>Elisa says (the Twist)</summary><ul>
-        <li>“I don’t get it. Why does this take so long?”</li>
-        <li>“Can’t you just skip that step?”</li>
-        <li>“Okay, but what do I tell my boss?”</li></ul></details>
     </div>
     <div class="card">
       <h3>The Annoyed Client</h3>
       <p>A client calls because something they expected hasn’t happened yet. Part of the delay is on your side.</p>
       <div class="goal"><span class="lab">Your goal:</span> Explain the cause honestly, with no excuses and no blaming, and say what happens next.</div>
-      <details><summary>Elisa says (the Twist)</summary><ul>
-        <li>“I was told this would be done Monday.”</li>
-        <li>“I don’t care whose fault it is.”</li>
-        <li>“What are you going to do about it?”</li></ul></details>
     </div>
     <div class="card">
       <h3>The Problem Nobody Sees</h3>
       <p>You notice something that’s going wrong, like numbers that don’t add up or a plan that won’t fit the schedule, and nobody else has noticed.</p>
       <div class="goal"><span class="lab">Your goal:</span> Raise it with your team. Explain what you’re seeing, why it matters, and what you need to fix it.</div>
-      <details><summary>Elisa says (the Twist)</summary><ul>
-        <li>“Are you sure? It all looked fine to me.”</li>
-        <li>“Is this really a priority right now?”</li>
-        <li>“Okay, what do you need from us?”</li></ul></details>
     </div>
   </div>
 
@@ -187,9 +171,38 @@ h2{font-size:1.7rem}
     <h3>Switch It: same problem, one new condition</h3>
     <div class="chips">
       <div><b>Change the person.</b> Boss, client, colleague, or someone senior you barely know.</div>
-      <div><b>Change the pressure.</b> They’re angry, in a hurry, or don’t believe you.</div>
+      <div><b>Change the pressure.</b> Pick a level from the Pressure Ladder below.</div>
       <div><b>Change the channel.</b> A phone call, a Teams message, or 30 seconds in a hallway.</div>
-      <div><b>Swap roles.</b> Elisa explains a problem. You listen and ask questions.</div>
+      <div><b>Swap roles.</b> One person explains a problem. The other listens and asks questions.</div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2.5rem">Pressure Ladder</h2>
+  <p class="sub">Same moment, three levels. Someone reads a line, you answer calmly with the three steps. Then switch: you say the same moment at a different level.</p>
+  <div class="grid ladder">
+    <div class="card">
+      <h3>You hear about a delay</h3>
+      <div class="rung r1"><b>Curious</b><span>“Okay, help me understand what happened.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“Two days? That’s going to be tough. What are our options?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“Why am I only hearing about this now?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+    <div class="card">
+      <h3>Someone doubts your explanation</h3>
+      <div class="rung r1"><b>Curious</b><span>“Hmm, okay. What makes you think that?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“Are you sure? Everything looked fine on my end.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“That doesn’t sound right to me.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+    <div class="card">
+      <h3>Someone doesn’t see why it takes so long</h3>
+      <div class="rung r1"><b>Curious</b><span>“Help me understand why it takes so long.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“I don’t really get why it takes this long. Can we skip a step?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“Honestly, that sounds like a lot of steps for nothing.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+    <div class="card">
+      <h3>A client is waiting</h3>
+      <div class="rung r1"><b>Curious</b><span>“I was expecting it by Monday. Where do things stand?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“I was told Monday. I need a firm date.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“This is the second time. What are you going to do about it?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
     </div>
   </div>
 </section>
