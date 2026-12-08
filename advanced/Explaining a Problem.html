@@ -1,0 +1,311 @@
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2, Session A – Explaining a Problem Clearly</title>
+<link rel="stylesheet" href="../style-advanced.css">
+<style>
+:root{--bg:#eef3f6;--ink:#10202b;--sea:#0d4f66;--sea-d:#0a3a4c;--sky:#dcebf0;--sun:#f4b223;--sun-d:#8a5a00;--card:#fff;--line:#9db6c2}
+html{font-size:20px}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans','Open Sans',sans-serif;line-height:1.7;font-size:1.1rem}
+.header{background:var(--sea-d)!important;background-image:none!important}
+.container{max-width:1400px;margin:auto;padding:1.5rem 1.25rem 4rem}
+section{margin-top:2.75rem}
+h2{font-size:2.1rem;font-weight:800;line-height:1.25;margin:0 0 .4rem;color:var(--sea-d);border-left:10px solid var(--sun);padding-left:.8rem}
+.sub{font-size:1.1rem;margin:0 0 1.25rem;color:#34505e}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--card);border:3px solid var(--sea);border-radius:14px;padding:1.2rem 1.4rem}
+.card h3{margin:0 0 .5rem;font-size:1.5rem;font-weight:800;color:var(--sea)}
+.skill{background:var(--sea);color:#fff;border-radius:16px;padding:1.6rem 1.8rem}
+.skill .tag{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;padding:.1rem .9rem;border-radius:999px;font-size:1rem}
+.skill p{font-size:1.7rem;font-weight:700;line-height:1.5;margin:.7rem 0 1rem}
+.steps3{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-bottom:1.2rem}
+.steps3 div{background:#fff;color:var(--ink);border-radius:10px;padding:.7rem 1rem;font-weight:700;font-size:1.2rem}
+.steps3 span{display:block;font-weight:500;font-size:1rem;color:#34505e}
+.plan{display:flex;flex-wrap:wrap;gap:.6rem}
+.plan span{background:var(--sky);color:var(--ink);border-radius:8px;padding:.3rem .8rem;font-size:1rem;font-weight:600}
+.lab{font-weight:800;color:var(--sun-d)}
+.goal{background:var(--sky);border-radius:8px;padding:.5rem .8rem;margin:.6rem 0}
+details{margin-top:.6rem}
+summary{cursor:pointer;font-weight:800;color:var(--sea);font-size:1.1rem;padding:.35rem .8rem;background:var(--sky);border-radius:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-weight:800}
+details[open]>summary::before{content:"– "}
+details>div,details>p{margin:.6rem 0 0;padding:.2rem .4rem}
+details ul{margin:.3rem 0 0;padding-left:1.3rem}
+.switch{margin-top:1.75rem;background:var(--card);border:3px dashed var(--sun-d);border-radius:14px;padding:1.2rem 1.4rem}
+.switch h3{margin:0 0 .6rem;font-size:1.5rem;font-weight:800;color:var(--sun-d)}
+.chips{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.chips div{background:var(--sky);border-radius:10px;padding:.6rem .9rem;font-size:1.05rem}
+.opts{display:grid;gap:.7rem;grid-template-columns:1fr 1fr}
+.opt{background:var(--sky);border-radius:10px;padding:.7rem .9rem;font-size:1.1rem}
+.opt b{display:inline-block;background:var(--sea);color:#fff;border-radius:6px;padding:0 .5rem;margin-right:.4rem}
+.expr h3{font-size:1.7rem;margin:0}
+.es{font-size:1.2rem;color:#34505e;font-style:italic;margin:.1rem 0 .5rem}
+.ex{background:var(--sky);border-radius:10px;padding:.6rem .9rem;font-size:1.1rem}
+.spk{border:2px solid var(--sea);background:#fff;border-radius:999px;font-size:1.2rem;line-height:1;padding:.35rem .6rem;cursor:pointer;flex:none}
+.spk:hover,.spk:focus{background:var(--sun);outline:none}
+.row{display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between}
+.dialogue{background:var(--card);border:3px solid var(--sea);border-radius:14px;padding:1rem 1.2rem;display:grid;gap:.7rem}
+.line{display:flex;gap:.8rem;align-items:center;border-radius:12px;padding:.6rem .9rem;max-width:92%}
+.line b{flex:none;min-width:4.2rem;font-size:1.1rem}
+.line span.t{flex:1;font-size:1.25rem}
+.dana{background:var(--sky)}
+.marco{background:#fdeebd;margin-left:auto}
+.tip{position:relative;border-bottom:3px dotted var(--sun-d);cursor:help;font-weight:700}
+.tip::before{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 11px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.4rem .75rem;border-radius:8px;font-size:1rem;font-weight:500;line-height:1.4;width:max-content;max-width:270px;white-space:normal;opacity:0;visibility:hidden;z-index:30;pointer-events:none}
+.tip::after{content:"";position:absolute;bottom:calc(100% + 1px);left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);opacity:0;visibility:hidden;z-index:30}
+.tip:hover::before,.tip:focus::before,.tip:hover::after,.tip:focus::after{opacity:1;visibility:visible}
+@media(max-width:700px){
+html{font-size:17px}
+.opts{grid-template-columns:1fr}
+.line{max-width:100%}
+.skill p{font-size:1.4rem}
+h2{font-size:1.7rem}
+.tip::before{left:0;transform:none;max-width:62vw}
+.tip::after{left:14px;transform:none}
+}
+
+.article-image-container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.article-image-container img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .article-image-container {
+        padding: 0 15px;
+        margin: 15px auto;
+    }
+    
+    .article-image-container img {
+        border-radius: 6px;
+    }
+}
+</style>
+
+
+
+<header class="header">
+  <div class="header-content">
+    <h1>📚 English Conversation with Elisa</h1>
+    <span class="level-badge">Advanced Level </span>
+    <div class="search-box">
+      <a href="../index-advanced.html" class="back-to-calendar-btn" style="
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+      ">Home</a>
+    </div>
+  </div>
+</header>
+    <div class="article-image-container">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStysat06q8hofkoHdhbQLVfXHcSS4Id2AfELb_rr4Au4n4pg3h5Ch0ZA&s=10" alt="Explaining a Problem " class="article-image">
+    </div>
+
+
+<main class="container">
+
+<section id="skill" style="margin-top:0">
+  <div class="skill"><span class="tag">Explaining a Problem Clearly</span><p>Today you will explain a problem clearly in about 30 seconds, so the other person knows what happened, why it matters, and what you need.</p>
+    <div class="steps3">
+      <div>What happened<span>the short version</span></div>
+      <div>What it affects<span>the knock-on effect</span></div>
+      <div>What I need<span>one clear ask</span></div>
+    </div>
+    <div class="plan">
+      <span>Your real case from this week</span>
+      <span>Task 1</span>
+      <span>Upgrade</span>
+      <span>Task 2: Switch It</span>
+      <span>Free talk</span>
+    </div>
+  </div>
+</section>
+
+<section id="cards">
+  <h2>Situation Cards</h2>
+  <p class="sub">Pick one. Say it in your own words first. Make it yours: add the real problem, the real people, the real numbers.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>The Late Report</h3>
+      <p>Something you owe your manager is going to be two days late because the information you needed arrived wrong.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Explain what happened and what it affects. Then ask for what you need.</div>
+      <details><summary>Elisa says (the Twist)</summary><ul>
+        <li>“Two days? That doesn’t work for me.”</li>
+        <li>“Why am I only hearing this now?”</li>
+        <li>“So what exactly do you need from me?”</li></ul></details>
+    </div>
+    <div class="card">
+      <h3>The Confused Colleague</h3>
+      <p>Someone from another department keeps asking why their request is stuck. You know the reason, but it’s a step they can’t see.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Explain the process problem simply, without jargon and without sounding defensive.</div>
+      <details><summary>Elisa says (the Twist)</summary><ul>
+        <li>“I don’t get it. Why does this take so long?”</li>
+        <li>“Can’t you just skip that step?”</li>
+        <li>“Okay, but what do I tell my boss?”</li></ul></details>
+    </div>
+    <div class="card">
+      <h3>The Annoyed Client</h3>
+      <p>A client calls because something they expected hasn’t happened yet. Part of the delay is on your side.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Explain the cause honestly, with no excuses and no blaming, and say what happens next.</div>
+      <details><summary>Elisa says (the Twist)</summary><ul>
+        <li>“I was told this would be done Monday.”</li>
+        <li>“I don’t care whose fault it is.”</li>
+        <li>“What are you going to do about it?”</li></ul></details>
+    </div>
+    <div class="card">
+      <h3>The Problem Nobody Sees</h3>
+      <p>You notice something that’s going wrong, like numbers that don’t add up or a plan that won’t fit the schedule, and nobody else has noticed.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Raise it with your team. Explain what you’re seeing, why it matters, and what you need to fix it.</div>
+      <details><summary>Elisa says (the Twist)</summary><ul>
+        <li>“Are you sure? It all looked fine to me.”</li>
+        <li>“Is this really a priority right now?”</li>
+        <li>“Okay, what do you need from us?”</li></ul></details>
+    </div>
+  </div>
+
+  <div class="switch">
+    <h3>Switch It: same problem, one new condition</h3>
+    <div class="chips">
+      <div><b>Change the person.</b> Boss, client, colleague, or someone senior you barely know.</div>
+      <div><b>Change the pressure.</b> They’re angry, in a hurry, or don’t believe you.</div>
+      <div><b>Change the channel.</b> A phone call, a Teams message, or 30 seconds in a hallway.</div>
+      <div><b>Swap roles.</b> Elisa explains a problem. You listen and ask questions.</div>
+    </div>
+  </div>
+</section>
+
+<section id="upgrade">
+  <h2>Upgrade Menu</h2>
+  <p class="sub">Which version sounds more natural? Decide first, then open it.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>We have a problem with the delivery.</div><div class="opt"><b>B</b>We’ve run into a problem with the delivery.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “Run into” tells the story: this just happened to you. A is correct but flat.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>Let me walk you through what happened.</div><div class="opt"><b>B</b>I will explain you what happened.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> “Explain” needs “to you”: explain it to you. “Walk you through” avoids the problem and sounds friendlier.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>The system is not working since this morning.</div><div class="opt"><b>B</b>The system has been down since this morning.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “Since” needs the present perfect (has been). And “down” is the natural word for systems.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>Just a heads-up: we’re running behind.</div><div class="opt"><b>B</b>I want to inform you that there is a delay.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> “Inform” sounds like a formal notice. A heads-up is how colleagues really talk.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>This is affecting to the schedule.</div><div class="opt"><b>B</b>This is throwing the schedule off.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “Affect” never takes “to”. “Throw off” means to disrupt something that was working.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I’m not sure what’s causing it.</div><div class="opt"><b>B</b>I don’t know what is the cause.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> After a question word, keep statement order: “what the cause is” or “what’s causing it”.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>We missed the deadline.</div><div class="opt"><b>B</b>We lost the deadline.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> You <em>miss</em> deadlines, flights and meetings. You <em>lose</em> things you had.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>The supplier didn’t answer our emails.</div><div class="opt"><b>B</b>The supplier hasn’t gotten back to us.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “Get back to” means to reply after you asked. “Hasn’t” shows you’re still waiting.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="expressions">
+  <h2>Useful Expressions</h2>
+  <p class="sub">A backup list. Use the one you needed in Task 1.</p>
+  <div class="grid">
+    <div class="card expr">
+      <div class="row"><h3>The short version is…</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="The short version is, the supplier sent the wrong files, so we're starting over." aria-label="Listen">🔊</button></div>
+      <p class="es">La versión corta es…</p>
+      <div class="ex">“The short version is, the supplier sent the wrong files, so we’re starting over.”</div>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>The knock-on effect is…</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="The knock-on effect is that every order after this one gets pushed back." aria-label="Listen">🔊</button></div>
+      <p class="es">El efecto en cadena es…</p>
+      <div class="ex">“The knock-on effect is that every order after this one gets pushed back.”</div>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>It comes down to…</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="Honestly, it comes down to timing. We found out too late." aria-label="Listen">🔊</button></div>
+      <p class="es">Todo se reduce a…</p>
+      <div class="ex">“Honestly, it comes down to timing. We found out too late.”</div>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>Let me back up a second.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="Let me back up a second. You weren't on the email, so you missed the first part." aria-label="Listen">🔊</button></div>
+      <p class="es">Espera, te explico desde el principio.</p>
+      <div class="ex">“Let me back up a second. You weren’t on the email, so you missed the first part.”</div>
+    </div>
+  </div>
+</section>
+
+<section id="dialogue">
+  <h2>Model Dialogue</h2>
+  <p class="sub">About 30 seconds. Hover or tap the underlined words.</p>
+  <div class="dialogue">
+    <div class="line dana"><b>Dana</b><span class="t">Hey Marco, what’s up?</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line marco"><b>Marco</b><span class="t">Do you have a minute? I need to <span class="tip" tabindex="0" data-tooltip="avisar / señalar algo">flag</span> something about the report.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line dana"><b>Dana</b><span class="t">Sure. What’s going on?</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line marco"><b>Marco</b><span class="t">The short version is, it’s going to be two days late. Let me back up a second. The numbers from the other team didn’t <span class="tip" tabindex="0" data-tooltip="add up = cuadrar, tener sentido">add up</span>, so I had to <span class="tip" tabindex="0" data-tooltip="redo = rehacer">redo</span> a big <span class="tip" tabindex="0" data-tooltip="una parte grande">chunk</span> of it.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line dana"><b>Dana</b><span class="t">Two days? I’m presenting it on Thursday.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line marco"><b>Marco</b><span class="t">I know. The knock-on effect is that if I don’t get the corrected file by tomorrow, Thursday is <span class="tip" tabindex="0" data-tooltip="off the table = descartado, ya no es posible">off the table</span>. It comes down to that one file.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line dana"><b>Dana</b><span class="t">Okay. So what do you need from me?</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line marco"><b>Marco</b><span class="t">Could you <span class="tip" tabindex="0" data-tooltip="ping = escribirle o avisarle por mensaje">ping</span> their manager? Nobody’s <span class="tip" tabindex="0" data-tooltip="get back to = responder después de que preguntaste">gotten back to</span> me since Monday.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line dana"><b>Dana</b><span class="t">Yeah, I’ll do it now. Thanks for the <span class="tip" tabindex="0" data-tooltip="heads-up = aviso previo">heads-up</span>.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+  </div>
+</section>
+
+<section id="say">
+  <h2>Say It Out Loud</h2>
+  <p class="sub">Three prompts. We start the next session with these. Answer first, then open the sample.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>1. A real problem</h3>
+      <p>Think of a problem you dealt with recently. In 30 seconds: what happened, what it affects, what you need.</p>
+      <details><summary>Sample answer</summary><p>“The short version is, our system has been down since this morning. The knock-on effect is that we can’t process any orders. What I need from IT is a rough time estimate, so I can update the customers.”</p></details>
+    </div>
+    <div class="card">
+      <h3>2. Why does it take so long?</h3>
+      <p>Explain one slow step in your work to someone who knows nothing about it.</p>
+      <details><summary>Sample answer</summary><p>“It comes down to approvals. Every request goes through three people, and each one checks something different. The process isn’t really slow. It’s just that nobody can see it.”</p></details>
+    </div>
+    <div class="card">
+      <h3>3. Explain it again</h3>
+      <p>A colleague says, “I don’t understand what went wrong.” Explain it again, more simply.</p>
+      <details><summary>Sample answer</summary><p>“Let me back up a second. We expected the file on Monday, it showed up on Wednesday, and that pushed everything else back.”</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function speakWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.9;
+  speechSynthesis.speak(utterance);
+}
+</script>
+
