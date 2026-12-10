@@ -1,0 +1,326 @@
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2, Session B – Explain It and Push Back</title>
+<link rel="stylesheet" href="../style-advanced.css">
+<style>
+:root{--bg:#f3f5ef;--ink:#17231b;--pri:#2b5a3d;--pri-d:#1d3f2b;--soft:#e0ebdc;--acc:#e07a3f;--acc-d:#9a3d12;--sand:#fcebc3;--peach:#f4c9b8;--card:#fff}
+html{font-size:20px}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans','Open Sans',sans-serif;line-height:1.7;font-size:1.1rem}
+.header{background:var(--pri-d)!important;background-image:none!important}
+.container{max-width:1400px;margin:auto;padding:1.5rem 1.25rem 4rem}
+section{margin-top:2.75rem}
+h2{font-size:2.1rem;font-weight:800;line-height:1.25;margin:0 0 .4rem;color:var(--pri-d);border-left:10px solid var(--acc);padding-left:.8rem}
+.sub{font-size:1.1rem;margin:0 0 1.25rem;color:#3b4f41}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--card);border:3px solid var(--pri);border-radius:14px;padding:1.2rem 1.4rem}
+.card h3{margin:0 0 .5rem;font-size:1.5rem;font-weight:800;color:var(--pri)}
+.skill{background:var(--pri);color:#fff;border-radius:16px;padding:1.6rem 1.8rem}
+.skill .tag{display:inline-block;background:var(--acc);color:var(--ink);font-weight:800;padding:.1rem .9rem;border-radius:999px;font-size:1rem}
+.skill p{font-size:1.7rem;font-weight:700;line-height:1.5;margin:.7rem 0 1rem}
+.steps3{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.steps3 div{background:#fff;color:var(--ink);border-radius:10px;padding:.7rem 1rem;font-weight:700;font-size:1.2rem}
+.steps3 span{display:block;font-weight:500;font-size:1rem;color:#3b4f41}
+.lab{font-weight:800;color:var(--acc-d)}
+.goal{background:var(--soft);border-radius:8px;padding:.5rem .8rem;margin:.6rem 0}
+.use{font-size:1rem;color:#3b4f41;margin:.3rem 0 0}
+ul.plain{margin:.3rem 0 0;padding-left:1.3rem}
+.chipline{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}
+.chipline span{background:var(--soft);border-radius:8px;padding:.25rem .8rem;font-weight:600;font-size:1.05rem}
+details{margin-top:.6rem}
+summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1.1rem;padding:.35rem .8rem;background:var(--soft);border-radius:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-weight:800}
+details[open]>summary::before{content:"– "}
+details>p{margin:.6rem 0 0;padding:.2rem .4rem}
+.switch{margin-top:1.75rem;background:var(--card);border:3px dashed var(--acc-d);border-radius:14px;padding:1.2rem 1.4rem}
+.switch h3{margin:0 0 .6rem;font-size:1.5rem;font-weight:800;color:var(--acc-d)}
+.chips{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.chips div{background:var(--soft);border-radius:10px;padding:.6rem .9rem;font-size:1.05rem}
+.ladder h3{margin:0 0 .2rem;font-size:1.4rem;font-weight:800;color:var(--pri)}
+.rung{display:flex;gap:.7rem;align-items:center;border-radius:10px;padding:.5rem .8rem;margin-top:.6rem}
+.rung b{flex:none;min-width:5.4rem;font-size:1.05rem}
+.rung span{flex:1;font-size:1.15rem}
+.r1{background:var(--soft)}
+.r2{background:var(--sand)}
+.r3{background:var(--peach)}
+.opts{display:grid;gap:.7rem;grid-template-columns:1fr 1fr}
+.opt{background:var(--soft);border-radius:10px;padding:.7rem .9rem;font-size:1.1rem}
+.opt b{display:inline-block;background:var(--pri);color:#fff;border-radius:6px;padding:0 .5rem;margin-right:.4rem}
+.expr h3{font-size:1.7rem;margin:0}
+.es{font-size:1.2rem;color:#3b4f41;font-style:italic;margin:.1rem 0 .5rem}
+.ex{background:var(--soft);border-radius:10px;padding:.6rem .9rem;font-size:1.1rem}
+.spk{border:2px solid var(--pri);background:#fff;border-radius:999px;font-size:1.2rem;line-height:1;padding:.35rem .6rem;cursor:pointer;flex:none}
+.spk:hover,.spk:focus{background:var(--acc);outline:none}
+.row{display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between}
+.dialogue{background:var(--card);border:3px solid var(--pri);border-radius:14px;padding:1rem 1.2rem;display:grid;gap:.7rem}
+.line{display:flex;gap:.8rem;align-items:center;border-radius:12px;padding:.6rem .9rem;max-width:92%}
+.line b{flex:none;min-width:4.2rem;font-size:1.1rem}
+.line span.t{flex:1;font-size:1.25rem}
+.priya{background:var(--soft)}
+.luis{background:var(--sand);margin-left:auto}
+.tip{position:relative;border-bottom:3px dotted var(--acc-d);cursor:help;font-weight:700}
+.tip::before{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 11px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.4rem .75rem;border-radius:8px;font-size:1rem;font-weight:500;line-height:1.4;width:max-content;max-width:270px;white-space:normal;opacity:0;visibility:hidden;z-index:30;pointer-events:none}
+.tip::after{content:"";position:absolute;bottom:calc(100% + 1px);left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);opacity:0;visibility:hidden;z-index:30}
+.tip:hover::before,.tip:focus::before,.tip:hover::after,.tip:focus::after{opacity:1;visibility:visible}
+@media(max-width:700px){
+html{font-size:17px}
+.opts{grid-template-columns:1fr}
+.line{max-width:100%}
+.skill p{font-size:1.4rem}
+h2{font-size:1.7rem}
+.tip::before{left:0;transform:none;max-width:62vw}
+.tip::after{left:14px;transform:none}
+}
+
+.article-image-container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.article-image-container img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .article-image-container {
+        padding: 0 15px;
+        margin: 15px auto;
+    }
+    
+    .article-image-container img {
+        border-radius: 6px;
+    }
+}
+</style>
+
+
+
+<header class="header">
+  <div class="header-content">
+    <h1>📚 English Conversation with Elisa</h1>
+    <span class="level-badge">Advanced Level </span>
+    <div class="search-box">
+      <a href="../index-advanced.html" class="back-to-calendar-btn" style="
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+      ">Home</a>
+    </div>
+  </div>
+</header>
+    <div class="article-image-container">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNGVJh_dXJrZ8zY5BU7NFDjUAFQtmAPPM6XlTT366S3A&s=10" alt="Explaining a Problem: New Scenarios" class="article-image">
+    </div>
+
+
+<main class="container">
+
+<section id="skill" style="margin-top:0">
+  <div class="skill">
+    <span class="tag">Week 2, Session B</span>
+    <p>Today you will explain a problem and push back at the same time: say what’s wrong, say what you can do, and keep the relationship intact.</p>
+    <div class="steps3">
+      <div>Explain the problem<span>Week 2</span></div>
+      <div>Push back politely<span>Week 1</span></div>
+      <div>Offer an option<span>so it isn’t just “no”</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="warmup">
+  <h2>Warm-up and Quick Review</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Say It Out Loud, from last time</h3>
+      <ul class="plain">
+        <li>A real problem you dealt with recently, in 30 seconds.</li>
+        <li>One slow step in your work, explained to someone who knows nothing about it.</li>
+        <li>“I don’t understand what went wrong.” Explain it again, more simply.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Quick review</h3>
+      <p style="margin:0">What happened, what it affects, what I need.</p>
+      <div class="chipline"><span>The short version is…</span><span>The knock-on effect is…</span><span>It comes down to…</span><span>Let me back up a second.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cards">
+  <h2>Situation Cards</h2>
+  <p class="sub">Pick one. Say it in your own words first. Make it yours: add the real problem, the real people, the real numbers.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>The Moved Deadline</h3>
+      <p>Your manager moves a deadline two days earlier. You could do it, but only by cutting something important.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Explain why the new date is a problem, push back without saying no, and offer another option.</div>
+    </div>
+    <div class="card">
+      <h3>The Wrong Promise</h3>
+      <p>A colleague tells a client that your team can do something it can’t. The client is now expecting it.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Correct it without embarrassing your colleague. Explain what’s really possible and what you need.</div>
+    </div>
+    <div class="card">
+      <h3>The Blame Game</h3>
+      <p>In a meeting, a problem is being blamed on your team. The cause is mostly somewhere else, but part of it is yours.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Explain what really happened, own your part, and push back on the rest.</div>
+    </div>
+    <div class="card">
+      <h3>The “Quick Favor”</h3>
+      <p>Someone from another team asks for a “quick favor” that is actually a lot of work. You’re already behind.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Explain your situation and say no politely. Suggest what could work instead.</div>
+    </div>
+  </div>
+
+  <div class="switch">
+    <h3>Switch It: same problem, one new condition</h3>
+    <div class="chips">
+      <div><b>Change the person.</b> Boss, client, colleague, or someone senior you barely know.</div>
+      <div><b>Change the pressure.</b> Pick a level from the Pressure Ladder below.</div>
+      <div><b>Change the channel.</b> A phone call, a Teams message, or 30 seconds in a hallway.</div>
+      <div><b>Swap roles.</b> One person explains a problem. The other listens and asks questions.</div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2.5rem">Pressure Ladder</h2>
+  <p class="sub">Same moment, three levels. Someone reads a line, you answer calmly. Then switch: you say the same moment at a different level.</p>
+  <div class="grid ladder">
+    <div class="card">
+      <h3>They don’t accept your explanation</h3>
+      <div class="rung r1"><b>Curious</b><span>“I hear you. What would make it possible?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“I understand, but I really need it by Friday.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“I don’t want problems. I want solutions.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+    <div class="card">
+      <h3>They think you’re making excuses</h3>
+      <div class="rung r1"><b>Curious</b><span>“Okay. What’s actually standing in the way?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“To me, that sounds like a planning issue.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“That sounds like an excuse.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+    <div class="card">
+      <h3>They just want you to do it</h3>
+      <div class="rung r1"><b>Curious</b><span>“Is there any way to make it work?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“Can you make it happen? I’m counting on you.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“That’s not my problem. Figure it out.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="upgrade">
+  <h2>Upgrade Menu</h2>
+  <p class="sub">Which version sounds more natural? Decide first, then open it.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>That’s impossible.</div><div class="opt"><b>B</b>That’s going to be a stretch.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “A stretch” pushes back without shutting the door. “Impossible” ends the conversation.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>The problem is on the supplier’s end.</div><div class="opt"><b>B</b>The problem is of the supplier.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> We say “on their end” for who is responsible. “Of the supplier” doesn’t work in English.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I need that you send me the file.</div><div class="opt"><b>B</b>I need you to send me the file.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> After “need”, use you + to + verb. “Need that” is a Spanish pattern (necesito que).</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I’m agree with you, but…</div><div class="opt"><b>B</b>I see where you’re coming from, but…</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “Agree” is a verb, not “be agree”. And “I see where you’re coming from” softens the push-back before the “but”.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>We’re doing our best effort.</div><div class="opt"><b>B</b>We’re doing everything we can.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “Best effort” is a literal translation. Say “doing our best” or “doing everything we can”.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I’d love to help, but I’m swamped right now.</div><div class="opt"><b>B</b>I can’t, I’m very busy.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> “Swamped” is the natural word for too much work. Starting with “I’d love to” keeps the relationship warm.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I will give you news when I will know more.</div><div class="opt"><b>B</b>I’ll update you as soon as I know more.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> After “as soon as” and “when”, use the present (I know), not will. “Update you” is a clean, natural verb.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="expressions">
+  <h2>Useful Expressions</h2>
+  <p class="sub">Two new ones. Use them if you need them.</p>
+  <div class="grid">
+    <div class="card expr">
+      <div class="row"><h3>Here’s where things stand.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="Here's where things stand: the parts are here, but the paperwork isn't." aria-label="Listen">🔊</button></div>
+      <p class="es">Así están las cosas por ahora.</p>
+      <div class="ex">“Here’s where things stand: the parts are here, but the paperwork isn’t.”</div>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>That’s on us.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="The delay was on us. We sent the request too late." aria-label="Listen">🔊</button></div>
+      <p class="es">Eso es responsabilidad nuestra.</p>
+      <div class="ex">“The delay was on us. We sent the request too late.”</div>
+    </div>
+  </div>
+</section>
+
+<section id="dialogue">
+  <h2>Model Dialogue</h2>
+  <p class="sub">About 30 seconds. Hover or tap the underlined words.</p>
+  <div class="dialogue">
+    <div class="line priya"><b>Priya</b><span class="t">Luis, the client wants the update moved up to Wednesday.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line luis"><b>Luis</b><span class="t">Wednesday? Okay. Here’s where things stand: we’re about halfway, and the rest depends on a file we’re still waiting for.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line priya"><b>Priya</b><span class="t">So can we make it?</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line luis"><b>Luis</b><span class="t">I see where you’re coming from, but Wednesday is going to be a <span class="tip" tabindex="0" data-tooltip="a stretch = algo muy difícil de lograr">stretch</span>. The knock-on effect is that we’d have to skip the testing.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line priya"><b>Priya</b><span class="t">Why is the file late?</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line luis"><b>Luis</b><span class="t">Honestly, part of that’s on us. We sent the request on Friday instead of Monday. But I don’t think we can fix it by Wednesday.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line priya"><b>Priya</b><span class="t">So what are you proposing?</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line luis"><b>Luis</b><span class="t">Could we send a <span class="tip" tabindex="0" data-tooltip="draft = borrador">draft</span> on Wednesday and the final on Friday? I’d need you to <span class="tip" tabindex="0" data-tooltip="back me up = respaldarme, apoyarme">back me up</span> with the client.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line priya"><b>Priya</b><span class="t">Okay, I’ll call them. Thanks for <span class="tip" tabindex="0" data-tooltip="lay out = exponer algo de forma clara y ordenada">laying it out</span>.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+  </div>
+</section>
+
+<section id="say">
+  <h2>Say It Out Loud</h2>
+  <p class="sub">Three prompts. We start the next session with these. Answer first, then open the sample.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>1. The earlier deadline</h3>
+      <p>Your boss moves a deadline up. Explain why it’s hard and offer another option.</p>
+      <details><summary>Sample answer</summary><p>“I see where you’re coming from, but that date is going to be a stretch. The knock-on effect is that we’d have to cut the testing. Could we send a draft first and the final on Friday?”</p></details>
+    </div>
+    <div class="card">
+      <h3>2. Part of it is your fault</h3>
+      <p>Something went wrong, and part of it is on you. Explain it without making excuses.</p>
+      <details><summary>Sample answer</summary><p>“Here’s where things stand: the order is delayed. Part of that’s on us, because we sent the request late. I’ll call the supplier today and give you a new date by tomorrow.”</p></details>
+    </div>
+    <div class="card">
+      <h3>3. The “quick favor”</h3>
+      <p>Someone asks for a favor you don’t have time for. Say no politely.</p>
+      <details><summary>Sample answer</summary><p>“I’d love to help, but I’m swamped right now. If it can wait until next week, I’m happy to take a look.”</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function speakWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.9;
+  speechSynthesis.speak(utterance);
+}
+</script>
+
