@@ -1,0 +1,382 @@
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3, Session A – Reporting Bad News and Admitting a Mistake</title>
+<link rel="stylesheet" href="../style-advanced.css">
+<style>
+:root{--bg:#f5f3f0;--ink:#241a15;--pri:#4a3228;--pri-d:#33221b;--soft:#dcefeb;--acc:#2fb5a3;--acc-d:#0c6458;--sand:#f6e0b9;--peach:#f1c5bb;--card:#fff}
+html{font-size:20px}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans','Open Sans',sans-serif;line-height:1.7;font-size:1.1rem}
+.header{background:var(--pri-d)!important;background-image:none!important}
+.container{max-width:1400px;margin:auto;padding:1.5rem 1.25rem 4rem}
+section{margin-top:2.75rem}
+h2{font-size:2.1rem;font-weight:800;line-height:1.25;margin:0 0 .4rem;color:var(--pri-d);border-left:10px solid var(--acc);padding-left:.8rem}
+.sub{font-size:1.1rem;margin:0 0 1.25rem;color:#4d4039}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--card);border:3px solid var(--pri);border-radius:14px;padding:1.2rem 1.4rem}
+.card h3{margin:0 0 .5rem;font-size:1.5rem;font-weight:800;color:var(--pri)}
+.skill{background:var(--pri);color:#fff;border-radius:16px;padding:1.6rem 1.8rem}
+.skill .tag{display:inline-block;background:var(--acc);color:var(--ink);font-weight:800;padding:.1rem .9rem;border-radius:999px;font-size:1rem}
+.skill p{font-size:1.7rem;font-weight:700;line-height:1.5;margin:.7rem 0 1rem}
+.steps3{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.steps3 div{background:#fff;color:var(--ink);border-radius:10px;padding:.7rem 1rem;font-weight:700;font-size:1.2rem}
+.steps3 span{display:block;font-weight:500;font-size:1rem;color:#4d4039}
+.lab{font-weight:800;color:var(--acc-d)}
+.goal{background:var(--soft);border-radius:8px;padding:.5rem .8rem;margin:.6rem 0}
+details{margin-top:.6rem}
+summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1.1rem;padding:.35rem .8rem;background:var(--soft);border-radius:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-weight:800}
+details[open]>summary::before{content:"– "}
+details>p{margin:.6rem 0 0;padding:.2rem .4rem}
+.nat{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.nat .card{padding:1rem 1.2rem}
+.nat h3{font-size:1.45rem;margin:0}
+.easy{font-size:1rem;color:#4d4039;margin:.5rem 0 0}
+.easy b{color:var(--acc-d)}
+.ladder h3{margin:0 0 .2rem;font-size:1.4rem;font-weight:800;color:var(--pri)}
+.rung{display:flex;gap:.7rem;align-items:center;border-radius:10px;padding:.5rem .8rem;margin-top:.6rem}
+.rung b{flex:none;min-width:5.4rem;font-size:1.05rem}
+.rung span{flex:1;font-size:1.15rem}
+.r1{background:var(--soft)}
+.r2{background:var(--sand)}
+.r3{background:var(--peach)}
+.opts{display:grid;gap:.7rem;grid-template-columns:1fr 1fr}
+.opt{background:var(--soft);border-radius:10px;padding:.7rem .9rem;font-size:1.1rem}
+.opt b{display:inline-block;background:var(--pri);color:#fff;border-radius:6px;padding:0 .5rem;margin-right:.4rem}
+.expr h3{font-size:1.7rem;margin:0}
+.es{font-size:1.2rem;color:#4d4039;font-style:italic;margin:.1rem 0 .5rem}
+.ex{background:var(--soft);border-radius:10px;padding:.6rem .9rem;font-size:1.1rem}
+.spk{border:2px solid var(--pri);background:#fff;border-radius:999px;font-size:1.2rem;line-height:1;padding:.35rem .6rem;cursor:pointer;flex:none}
+.spk:hover,.spk:focus{background:var(--acc);outline:none}
+.row{display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between}
+.dialogue{background:var(--card);border:3px solid var(--pri);border-radius:14px;padding:1rem 1.2rem;display:grid;gap:.7rem}
+.line{display:flex;gap:.8rem;align-items:center;border-radius:12px;padding:.6rem .9rem;max-width:92%}
+.line b{flex:none;min-width:4.2rem;font-size:1.1rem}
+.line span.t{flex:1;font-size:1.25rem}
+.sam{background:var(--soft)}
+.ana{background:var(--sand);margin-left:auto}
+.tip{position:relative;border-bottom:3px dotted var(--acc-d);cursor:help;font-weight:700}
+.tip::before{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 11px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.4rem .75rem;border-radius:8px;font-size:1rem;font-weight:500;line-height:1.4;width:max-content;max-width:270px;white-space:normal;opacity:0;visibility:hidden;z-index:30;pointer-events:none}
+.tip::after{content:"";position:absolute;bottom:calc(100% + 1px);left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);opacity:0;visibility:hidden;z-index:30}
+.tip:hover::before,.tip:focus::before,.tip:hover::after,.tip:focus::after{opacity:1;visibility:visible}
+@media(max-width:700px){
+html{font-size:17px}
+.opts{grid-template-columns:1fr}
+.line{max-width:100%}
+.skill p{font-size:1.4rem}
+h2{font-size:1.7rem}
+.tip::before{left:0;transform:none;max-width:62vw}
+.tip::after{left:14px;transform:none}
+}
+
+.article-image-container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.article-image-container img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .article-image-container {
+        padding: 0 15px;
+        margin: 15px auto;
+    }
+    
+    .article-image-container img {
+        border-radius: 6px;
+    }
+}
+</style>
+
+
+
+<header class="header">
+  <div class="header-content">
+    <h1>📚 English Conversation with Elisa</h1>
+    <span class="level-badge">Advanced Level </span>
+    <div class="search-box">
+      <a href="../index-advanced.html" class="back-to-calendar-btn" style="
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+      ">Home</a>
+    </div>
+  </div>
+</header>
+    <div class="article-image-container">
+        <img src="https://kesslerpr.com/wp-content/uploads/Kessler-bad-news.jpg" alt=" Reporting bad news / admitting a mistake" class="article-image">
+    </div>
+
+
+<main class="container">
+
+<section id="skill" style="margin-top:0">
+  <div class="skill"><span class="tag">Reporting bad news / admitting a mistake</span>
+    <p>Today you will report bad news or admit a mistake clearly: say it early, own your part, and explain how you will fix it.</p>
+    <div class="steps3">
+      <div>Say it early<span>start with the news</span></div>
+      <div>Own your part<span>no excuses</span></div>
+      <div>Give the fix<span>and how to prevent it</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cards">
+  <h2>Situation Cards</h2>
+  <p class="sub">You already learned to explain a problem clearly. Today, add two things: own it, and give the fix. Pick one card. Say it in your own words first. Make it yours: add the real problem, the real people, the real numbers.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>The Wrong Number</h3>
+      <p>You sent your manager a report with a wrong number. Your manager already used it in a meeting.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Tell them clearly, own the mistake, and explain how you will fix it.</div>
+    </div>
+    <div class="card">
+      <h3>The Deadline Nobody Noticed</h3>
+      <p>You are going to miss an important deadline. Nobody has noticed yet, and someone is waiting for your work.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Report it early, explain why, and offer a new date.</div>
+    </div>
+    <div class="card">
+      <h3>The Shared Mistake</h3>
+      <p>A client is upset because something they received is wrong. Part of it is your fault, and part of it is theirs.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Admit your part. Explain the rest clearly, without blaming.</div>
+    </div>
+    <div class="card">
+      <h3>The News Nobody Wants</h3>
+      <p>Your team was counting on something (a budget, a supplier, a plan), and it is gone. You have to tell them.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Say it clearly and kindly, then explain what happens next.</div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2.5rem">Pressure Ladder</h2>
+  <p class="sub">Same moment, three levels. Someone reads a line, you answer calmly. Then switch: you say the same moment at a different level.</p>
+  <p style="font-size:.95rem;color:#6b5d54;margin:.2rem 0 0">Extra reference. Read on your own.</p>
+  <div class="grid ladder">
+    <div class="card">
+      <h3>They react to the bad news</h3>
+      <div class="rung r1"><b>Curious</b><span>“Okay. Thanks for telling me. What happened?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“This is serious. I need to know exactly what went wrong.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“How could this happen?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+    <div class="card">
+      <h3>They ask who is responsible</h3>
+      <div class="rung r1"><b>Curious</b><span>“Help me understand how it happened.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“Who was supposed to check this?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“So whose fault is it?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+    <div class="card">
+      <h3>They worry about the result</h3>
+      <div class="rung r1"><b>Curious</b><span>“What can we do to fix it?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“I need a solution today.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“This is going to be a disaster for us.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="upgrade">
+  <h2>Upgrade Menu</h2>
+  <p class="sub">Which version is clearer or more natural? Decide first, then open it.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I have to inform you a bad news.</div><div class="opt"><b>B</b>I have some bad news.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “News” has no plural and no “a”. And “inform” sounds formal. “I have some bad news” is simple and clear.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I made a mistake.</div><div class="opt"><b>B</b>I did a mistake.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> In English we <em>make</em> a mistake (hacer un error). “Do a mistake” doesn’t work.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I should have checked it before sending.</div><div class="opt"><b>B</b>I must have checked it before sending.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> “Should have” means you didn’t do what you needed to do. “Must have” means “I probably did”, which is a different meaning.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I forgot sending the file.</div><div class="opt"><b>B</b>I forgot to send the file.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “Forget to send” = you didn’t send it. “Forget sending” = you sent it and don’t remember.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I sent the wrong file.</div><div class="opt"><b>B</b>The file was sent wrong.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> “I sent” shows you own the mistake. The passive hides who did it and can sound like an excuse.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>To avoid that this happens again, I will check twice.</div><div class="opt"><b>B</b>To make sure it doesn’t happen again, I’ll check twice.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “Avoid that” is a Spanish pattern (evitar que). In English, use “make sure it doesn’t happen again”.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>It will be two weeks late.</div><div class="opt"><b>B</b>We will have two weeks of delay.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> “Two weeks late” is short and clear. “Two weeks of delay” is a word-for-word translation.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="expressions">
+  <h2>Useful Expressions</h2>
+  <p class="sub">A backup list. Use the one you needed in Task 1.</p>
+  <div class="grid">
+    <div class="card expr">
+      <div class="row"><h3>I have some bad news.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="I have some bad news about the delivery date." aria-label="Listen">🔊</button></div>
+      <p class="es">Tengo malas noticias.</p>
+      <div class="ex">“I have some bad news about the delivery date.”</div>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>That was my mistake. I should have…</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="That was my mistake. I should have checked the numbers again." aria-label="Listen">🔊</button></div>
+      <p class="es">Fue mi error. Debí haber…</p>
+      <div class="ex">“That was my mistake. I should have checked the numbers again.”</div>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>Here’s what I’m doing to fix it.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="Here's what I'm doing to fix it: I'm sending the correct file now." aria-label="Listen">🔊</button></div>
+      <p class="es">Esto es lo que estoy haciendo para solucionarlo.</p>
+      <div class="ex">“Here’s what I’m doing to fix it: I’m sending the correct file now.”</div>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>To make sure it doesn’t happen again, I’ll…</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="To make sure it doesn't happen again, I'll add a second check." aria-label="Listen">🔊</button></div>
+      <p class="es">Para asegurarme de que no vuelva a pasar, voy a…</p>
+      <div class="ex">“To make sure it doesn’t happen again, I’ll add a second check.”</div>
+    </div>
+  </div>
+</section>
+
+<section id="native">
+  <h2>Phrases Native Speakers Use</h2>
+  <p class="sub">You will hear these in meetings. Learn them, and use the ones you like.</p>
+  <div class="nat">
+    <div class="card expr">
+      <div class="row"><h3>I dropped the ball.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="I dropped the ball on the follow-up. I forgot to call them." aria-label="Listen">🔊</button></div>
+      <p class="es">Fallé en algo importante / lo descuidé.</p>
+      <div class="ex">“I dropped the ball on the follow-up. I forgot to call them.”</div>
+      <p class="easy"><b>Easy version:</b> I made a mistake. / I forgot to do it.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>It slipped through the cracks.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="The invoice slipped through the cracks. Nobody checked it." aria-label="Listen">🔊</button></div>
+      <p class="es">Se nos pasó; nadie se dio cuenta.</p>
+      <div class="ex">“The invoice slipped through the cracks. Nobody checked it.”</div>
+      <p class="easy"><b>Easy version:</b> We missed it.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>My bad.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="My bad, I sent you the wrong link." aria-label="Listen">🔊</button></div>
+      <p class="es">Mi error (informal).</p>
+      <div class="ex">“My bad, I sent you the wrong link.”</div>
+      <p class="easy"><b>Easy version:</b> That was my mistake.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>I messed up.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="I messed up the dates in the report." aria-label="Listen">🔊</button></div>
+      <p class="es">La regué / Me equivoqué.</p>
+      <div class="ex">“I messed up the dates in the report.”</div>
+      <p class="easy"><b>Easy version:</b> I made a mistake.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>I owe you an apology.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="I owe you an apology. I should have told you earlier." aria-label="Listen">🔊</button></div>
+      <p class="es">Te debo una disculpa.</p>
+      <div class="ex">“I owe you an apology. I should have told you earlier.”</div>
+      <p class="easy"><b>Easy version:</b> I am sorry.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>To be upfront…</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="To be upfront, we might not make the deadline." aria-label="Listen">🔊</button></div>
+      <p class="es">Para ser sincero desde el principio…</p>
+      <div class="ex">“To be upfront, we might not make the deadline.”</div>
+      <p class="easy"><b>Easy version:</b> I want to be honest.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>It’s a setback.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="It's a setback, but we can still finish this month." aria-label="Listen">🔊</button></div>
+      <p class="es">Es un contratiempo.</p>
+      <div class="ex">“It’s a setback, but we can still finish this month.”</div>
+      <p class="easy"><b>Easy version:</b> It is a delay.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>We’re behind schedule.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="We're behind schedule by about two weeks." aria-label="Listen">🔊</button></div>
+      <p class="es">Vamos atrasados.</p>
+      <div class="ex">“We’re behind schedule by about two weeks.”</div>
+      <p class="easy"><b>Easy version:</b> We are late.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>I’ll own it.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="This was my decision, so I'll own it." aria-label="Listen">🔊</button></div>
+      <p class="es">Me hago responsable.</p>
+      <div class="ex">“This was my decision, so I’ll own it.”</div>
+      <p class="easy"><b>Easy version:</b> This is my responsibility.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>Thanks for the heads-up.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="Thanks for the heads-up. That gives us time to plan." aria-label="Listen">🔊</button></div>
+      <p class="es">Gracias por avisarme.</p>
+      <div class="ex">“Thanks for the heads-up. That gives us time to plan.”</div>
+      <p class="easy"><b>Easy version:</b> Thank you for telling me early.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>I mixed up the files.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="I mixed up the files and sent the wrong one." aria-label="Listen">🔊</button></div>
+      <p class="es">Confundí los archivos.</p>
+      <div class="ex">“I mixed up the files and sent the wrong one.”</div>
+      <p class="easy"><b>Easy version:</b> I used the wrong file.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>Right away.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="I'll check it right away." aria-label="Listen">🔊</button></div>
+      <p class="es">De inmediato.</p>
+      <div class="ex">“I’ll check it right away.”</div>
+      <p class="easy"><b>Easy version:</b> Immediately.</p>
+    </div>
+  </div>
+</section>
+
+<section id="dialogue">
+  <h2>Model Dialogue</h2>
+  <p class="sub">About 30 seconds. Hover or tap the underlined words.</p>
+  <div class="dialogue">
+    <div class="line ana"><b>Ana</b><span class="t">Sam, do you have a minute? <span class="tip" tabindex="0" data-tooltip="to be upfront = para ser sincero desde el principio">To be upfront</span>, I have some bad news.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line sam"><b>Sam</b><span class="t">Sure. What happened?</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line ana"><b>Ana</b><span class="t">I <span class="tip" tabindex="0" data-tooltip="mix up = confundir una cosa con otra">mixed up</span> the files and sent the client last month’s version. I <span class="tip" tabindex="0" data-tooltip="mess up = equivocarse, cometer un error (informal)">messed up</span>. I should have checked it before sending.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line sam"><b>Sam</b><span class="t">Did they open it?</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line ana"><b>Ana</b><span class="t">Yes. They called this morning. Here’s what I’m doing to fix it: I sent the correct file, and I’m calling them at three. I’ll <span class="tip" tabindex="0" data-tooltip="own it = hacerse responsable">own it</span>. <span class="tip" tabindex="0" data-tooltip="heads-up = aviso previo">Heads-up</span>: it <span class="tip" tabindex="0" data-tooltip="slip through the cracks = pasarse por alto sin que nadie lo note">slipped through the cracks</span> because nobody checked it.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line sam"><b>Sam</b><span class="t">Okay. Thanks for telling me <span class="tip" tabindex="0" data-tooltip="right away = de inmediato">right away</span>. Everyone <span class="tip" tabindex="0" data-tooltip="drop the ball = fallar o descuidar algo importante">drops the ball</span> sometimes.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line ana"><b>Ana</b><span class="t">To make sure it doesn’t happen again, I’ll add a second check before I send anything.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line sam"><b>Sam</b><span class="t">Sounds good. Let me know how the call goes.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+  </div>
+</section>
+
+<section id="say">
+  <h2>Say It Out Loud</h2>
+  <p class="sub">Three prompts. We start the next session with these. Answer first, then open the sample.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>1. Your mistake</h3>
+      <p>Tell your manager about a mistake you made (real or imagined). Be clear, own it, and say the fix.</p>
+      <details><summary>Sample answer</summary><p>“I have some bad news. I sent the client the old file. That was my mistake. I should have checked it first. I already sent the correct file, and I’ll call them this afternoon.”</p></details>
+    </div>
+    <div class="card">
+      <h3>2. The late work</h3>
+      <p>You will miss a deadline. Tell the person who is waiting.</p>
+      <details><summary>Sample answer</summary><p>“I want to tell you early: it will be two days late. A key file arrived late. I can send a draft on Friday and the final on Monday. Is that okay?”</p></details>
+    </div>
+    <div class="card">
+      <h3>3. News your team won’t like</h3>
+      <p>Tell your team about a cancelled plan or a budget cut. Say it clearly and kindly.</p>
+      <details><summary>Sample answer</summary><p>“I have some difficult news. The project is on hold for now. I know this is frustrating. Here’s what happens next: I’ll update you on Monday. Until then, please finish what you have.”</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function speakWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.9;
+  speechSynthesis.speak(utterance);
+}
+</script>
+
