@@ -1,0 +1,495 @@
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3, Session B – Use It or Lose It</title>
+<link rel="stylesheet" href="../style-advanced.css">
+<style>
+:root{--bg:#f2f4f5;--ink:#1b2024;--pri:#2f3a40;--pri-d:#1f282d;--soft:#e4eaed;--acc:#e5604d;--acc-d:#a3301f;--sand:#f9e6c4;--peach:#f5cbc4;--line:#9aa7ae;--card:#fff}
+html{font-size:20px}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans','Open Sans',sans-serif;line-height:1.7;font-size:1.1rem}
+.header{background:var(--pri-d)!important;background-image:none!important}
+.container{max-width:1400px;margin:auto;padding:1.5rem 1.25rem 4rem}
+section{margin-top:2.75rem}
+h2{font-size:2.1rem;font-weight:800;line-height:1.25;margin:0 0 .4rem;color:var(--pri-d);border-left:10px solid var(--acc);padding-left:.8rem}
+.sub{font-size:1.1rem;margin:0 0 1.25rem;color:#3f4a50}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.situation-grid{grid-template-columns:1fr}
+.card{background:var(--card);border:3px solid var(--pri);border-radius:14px;padding:1.2rem 1.4rem}
+.card h3{margin:0 0 .5rem;font-size:1.5rem;font-weight:800;color:var(--pri)}
+.skill{background:var(--pri);color:#fff;border-radius:16px;padding:1.6rem 1.8rem}
+.skill .tag{display:inline-block;background:var(--acc);color:var(--ink);font-weight:800;padding:.1rem .9rem;border-radius:999px;font-size:1rem}
+.skill p{font-size:1.7rem;font-weight:700;line-height:1.5;margin:.7rem 0 1rem}
+.steps3{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.steps3 div{background:#fff;color:var(--ink);border-radius:10px;padding:.7rem 1rem;font-weight:700;font-size:1.2rem}
+.steps3 span{display:block;font-weight:500;font-size:1rem;color:#3f4a50}
+.lab{font-weight:800;color:var(--acc-d)}
+.goal{background:var(--soft);border-radius:8px;padding:.5rem .8rem;margin:.6rem 0}
+.must{background:var(--sand);border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-weight:700}
+ul.plain{margin:.3rem 0 0;padding-left:1.3rem}
+.rule{background:var(--sand);border:3px solid var(--acc-d);border-radius:14px;padding:1rem 1.4rem;font-size:1.25rem;font-weight:700;margin-bottom:1.25rem}
+.counter{font-size:1.6rem;font-weight:800;color:var(--acc-d)}
+.bank{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.ph{display:flex;gap:.7rem;align-items:center;border:3px solid var(--line);border-radius:12px;padding:.55rem .8rem;margin-top:.6rem;cursor:pointer;background:#fff;font-size:1.2rem;font-weight:600}
+.ph .tx{flex:1}
+.ck{flex:none;width:1.7rem;height:1.7rem;border:3px solid var(--pri);border-radius:6px;display:inline-block;text-align:center;line-height:1.35rem;font-weight:800;color:#fff}
+.ph.used{background:var(--soft);border-color:var(--acc-d)}
+.ph.used .ck{background:var(--acc-d);border-color:var(--acc-d)}
+.ph.used .ck::after{content:"✓"}
+details{margin-top:.6rem}
+summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1.1rem;padding:.35rem .8rem;background:var(--soft);border-radius:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-weight:800}
+details[open]>summary::before{content:"– "}
+details>p{margin:.6rem 0 0;padding:.2rem .4rem}
+.ladder h3{margin:0 0 .2rem;font-size:1.4rem;font-weight:800;color:var(--pri)}
+.rung{display:flex;gap:.7rem;align-items:center;border-radius:10px;padding:.5rem .8rem;margin-top:.6rem}
+.rung b{flex:none;min-width:5.4rem;font-size:1.05rem}
+.rung span{flex:1;font-size:1.15rem}
+.r1{background:var(--soft)}
+.r2{background:var(--sand)}
+.r3{background:var(--peach)}
+.opts{display:grid;gap:.7rem;grid-template-columns:1fr 1fr}
+.opt{background:var(--soft);border-radius:10px;padding:.7rem .9rem;font-size:1.1rem}
+.opt b{display:inline-block;background:var(--pri);color:#fff;border-radius:6px;padding:0 .5rem;margin-right:.4rem}
+.expr h3{font-size:1.7rem;margin:0}
+.es{font-size:1.2rem;color:#3f4a50;font-style:italic;margin:.1rem 0 .5rem}
+.ex{background:var(--soft);border-radius:10px;padding:.6rem .9rem;font-size:1.1rem}
+.easy{font-size:1rem;color:#3f4a50;margin:.5rem 0 0}
+.easy b{color:var(--acc-d)}
+.spk{border:2px solid var(--pri);background:#fff;border-radius:999px;font-size:1.2rem;line-height:1;padding:.35rem .6rem;cursor:pointer;flex:none}
+.spk:hover,.spk:focus{background:var(--acc);outline:none}
+.row{display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between}
+.dialogue{background:var(--card);border:3px solid var(--pri);border-radius:14px;padding:1rem 1.2rem;display:grid;gap:.7rem}
+.line{display:flex;gap:.8rem;align-items:center;border-radius:12px;padding:.6rem .9rem;max-width:92%}
+.line b{flex:none;min-width:4.2rem;font-size:1.1rem}
+.line span.t{flex:1;font-size:1.25rem}
+.rosa{background:var(--soft)}
+.ken{background:var(--sand);margin-left:auto}
+.tip{position:relative;border-bottom:3px dotted var(--acc-d);cursor:help;font-weight:700}
+.tip::before{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 11px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.4rem .75rem;border-radius:8px;font-size:1rem;font-weight:500;line-height:1.4;width:max-content;max-width:270px;white-space:normal;opacity:0;visibility:hidden;z-index:30;pointer-events:none}
+.tip::after{content:"";position:absolute;bottom:calc(100% + 1px);left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);opacity:0;visibility:hidden;z-index:30}
+.tip:hover::before,.tip:focus::before,.tip:hover::after,.tip:focus::after{opacity:1;visibility:visible}
+@media(max-width:700px){
+html{font-size:17px}
+.opts{grid-template-columns:1fr}
+.line{max-width:100%}
+.skill p{font-size:1.4rem}
+h2{font-size:1.7rem}
+.tip::before{left:0;transform:none;max-width:62vw}
+.tip::after{left:14px;transform:none}
+}
+
+.article-image-container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.article-image-container img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .article-image-container {
+        padding: 0 15px;
+        margin: 15px auto;
+    }
+    
+    .article-image-container img {
+        border-radius: 6px;
+    }
+}
+</style>
+
+
+
+<header class="header">
+  <div class="header-content">
+    <h1>📚 English Conversation with Elisa</h1>
+    <span class="level-badge">Advanced Level </span>
+    <div class="search-box">
+      <a href="../index-advanced.html" class="back-to-calendar-btn" style="
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+      ">Home</a>
+    </div>
+  </div>
+</header>
+    <div class="article-image-container">
+        <img src="https://media.licdn.com/dms/image/v2/D5612AQG4lP_7TquxxQ/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1664994493778?e=2147483647&v=beta&t=Qe2n3V12E0dg7UVMxi7mG20Fzv1MrbmJeWmqsNR8ZSs" alt="admitting a mistake/ owning your part" class="article-image">
+    </div>
+
+
+<main class="container">
+
+<section id="skill" style="margin-top:0">
+  <div class="skill">
+    <span class="tag">Week 3, admitting a mistake/ owning your part</span><p>Today you will handle one tricky situation by pushing back, explaining the problem, and owning your part, using the phrases from Weeks 1 to 3.</p>
+    <div class="steps3">
+      <div>Push back politely<span>Week 1</span></div>
+      <div>Explain the problem<span>Week 2</span></div>
+      <div>Own your part<span>Week 3</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="bank">
+  <h2>Warm-up and Phrase Bank</h2>
+  <div class="grid" style="margin-bottom:1.25rem">
+    <div class="card">
+      <h3>Warm-up: Say It Out Loud, from last time</h3>
+      <ul class="plain">
+        <li>Tell your manager about a mistake you made.</li>
+        <li>You will miss a deadline. Tell the person who is waiting.</li>
+        <li>Tell your team news they won’t like.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rule">Today’s rule: use at least 6 of these 9 phrases. Tap a phrase when it is used. <span class="counter">Used: <span id="n">0</span> / 9</span></div>
+  <div class="bank">
+    <div class="card">
+      <h3>Week 1: Push back</h3>
+      <div class="ph" role="button" tabindex="0" onclick="mark(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mark(this)}" data-say="I see where you're coming from…"><span class="ck"></span><span class="tx">I see where you’re coming from…</span><button class="spk" onclick="event.stopPropagation();speakWord(this.parentElement.dataset.say)" aria-label="Listen">🔊</button></div>
+      <div class="ph" role="button" tabindex="0" onclick="mark(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mark(this)}" data-say="I have a few concerns about that approach."><span class="ck"></span><span class="tx">I have a few concerns about that approach.</span><button class="spk" onclick="event.stopPropagation();speakWord(this.parentElement.dataset.say)" aria-label="Listen">🔊</button></div>
+      <div class="ph" role="button" tabindex="0" onclick="mark(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mark(this)}" data-say="I see it a bit differently."><span class="ck"></span><span class="tx">I see it a bit differently.</span><button class="spk" onclick="event.stopPropagation();speakWord(this.parentElement.dataset.say)" aria-label="Listen">🔊</button></div>
+    </div>
+    <div class="card">
+      <h3>Week 2: Explain</h3>
+      <div class="ph" role="button" tabindex="0" onclick="mark(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mark(this)}" data-say="The knock-on effect is…"><span class="ck"></span><span class="tx">The knock-on effect is…</span><button class="spk" onclick="event.stopPropagation();speakWord(this.parentElement.dataset.say)" aria-label="Listen">🔊</button></div>
+      <div class="ph" role="button" tabindex="0" onclick="mark(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mark(this)}" data-say="It comes down to…"><span class="ck"></span><span class="tx">It comes down to…</span><button class="spk" onclick="event.stopPropagation();speakWord(this.parentElement.dataset.say)" aria-label="Listen">🔊</button></div>
+      <div class="ph" role="button" tabindex="0" onclick="mark(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mark(this)}" data-say="Let me back up a second."><span class="ck"></span><span class="tx">Let me back up a second.</span><button class="spk" onclick="event.stopPropagation();speakWord(this.parentElement.dataset.say)" aria-label="Listen">🔊</button></div>
+    </div>
+    <div class="card">
+      <h3>Week 3: Bad news</h3>
+      <div class="ph" role="button" tabindex="0" onclick="mark(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mark(this)}" data-say="I dropped the ball."><span class="ck"></span><span class="tx">I dropped the ball.</span><button class="spk" onclick="event.stopPropagation();speakWord(this.parentElement.dataset.say)" aria-label="Listen">🔊</button></div>
+      <div class="ph" role="button" tabindex="0" onclick="mark(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mark(this)}" data-say="It slipped through the cracks."><span class="ck"></span><span class="tx">It slipped through the cracks.</span><button class="spk" onclick="event.stopPropagation();speakWord(this.parentElement.dataset.say)" aria-label="Listen">🔊</button></div>
+      <div class="ph" role="button" tabindex="0" onclick="mark(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mark(this)}" data-say="Thanks for the heads-up."><span class="ck"></span><span class="tx">Thanks for the heads-up.</span><button class="spk" onclick="event.stopPropagation();speakWord(this.parentElement.dataset.say)" aria-label="Listen">🔊</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="cards">
+  <h2>Situation Cards</h2>
+  <p class="sub">Pick one. Say it in your own words, and use the phrases from the bank. Make it yours: add the real problem, the real people, the real numbers.</p>
+  <div class="grid situation-grid">
+    <div class="card">
+      <h3>The Risky Plan</h3>
+      <p>Your manager wants to launch something quickly. You think it will cause problems. You also remember a small check you did not finish last week.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Push back, explain the risk, and admit your part.</div>
+      <p class="must"><span class="lab">Must use:</span> one phrase from Week 1 and one from Week 3.</p>
+      <p><strong>Explica el riesgo — ¿qué podría salir mal?</strong></p>
+      <ul class="plain">
+        <li>el cliente ve cualquier falla primero</li>
+        <li>un paso no se ha probado</li>
+        <li>si falla el lunes, perdemos la confianza del cliente</li>
+      </ul>
+      <p><strong>Admite tu parte:</strong></p>
+      <ul class="plain">
+        <li>"I dropped the ball on a check last week."</li>
+        <li>"I should have flagged it earlier."</li>
+      </ul>
+      <details>
+        <summary>English hint — only if you need it</summary>
+        <p><strong>Explain the risk — what could go wrong?</strong></p>
+        <ul class="plain">
+          <li>the client sees any failure first</li>
+          <li>one step hasn't been tested</li>
+          <li>if it fails on Monday, we lose the client's trust</li>
+        </ul>
+        <p><strong>Own your part:</strong></p>
+        <ul class="plain">
+          <li>"I dropped the ball on a check last week."</li>
+          <li>"I should have flagged it earlier."</li>
+        </ul>
+      </details>
+      <details style="margin-top:.75rem"><summary>Sample answer — only if you need it</summary><p>"I see where you're coming from, but I have a few concerns. One step hasn't been tested, and if it fails on Monday, the client sees it first. I also dropped the ball on a check last week — I should have flagged it earlier."</p></details>
+    </div>
+    <div class="card">
+      <h3>The Half-Finished Task</h3>
+      <p>A teammate left a task half done, and a client noticed the problem. You did not check it either.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Explain what happened, share responsibility without blaming, and say what you will change.</div>
+      <p class="must"><span class="lab">Must use:</span> one phrase from Week 2 and one from Week 3.</p>
+      <p><strong>Explica qué pasó — ¿qué exactamente salió mal?</strong></p>
+      <ul class="plain">
+        <li>la tarea se quedó a medias</li>
+        <li>nadie se hizo cargo de ese paso</li>
+        <li>el cliente lo notó antes que nosotros</li>
+      </ul>
+      <p><strong>Di qué vas a cambiar — ¿qué harás diferente?</strong></p>
+      <ul class="plain">
+        <li>revisar cada entrega antes de enviarla</li>
+        <li>agregar una segunda revisión</li>
+        <li>pedirle al compañero que confirme antes de enviar</li>
+      </ul>
+      <details>
+        <summary>English hint — only if you need it</summary>
+        <p><strong>Explain what happened — what exactly went wrong?</strong></p>
+        <ul class="plain">
+          <li>the task stopped halfway</li>
+          <li>nobody owned that step</li>
+          <li>the client noticed before we did</li>
+        </ul>
+        <p><strong>Say what you'll change — what will you do differently?</strong></p>
+        <ul class="plain">
+          <li>check every handover before it goes out</li>
+          <li>add a second check</li>
+          <li>ask the teammate to confirm before sending</li>
+        </ul>
+      </details>
+      <details style="margin-top:.75rem"><summary>Sample answer — only if you need it</summary><p>"The task stopped halfway, and the client noticed before we did. Nobody owned that step — and I didn't check it either, so that's on me. From now on, I'll check every handover before it goes out."</p></details>
+    </div>
+    <div class="card">
+      <h3>The Late Surprise</h3>
+      <p>In a meeting, someone says the project is three weeks behind. You knew part of this, but you did not say it.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Explain the cause, own what you didn’t share, and disagree politely with anything that is unfair.</div>
+      <p class="must"><span class="lab">Must use:</span> one phrase from Week 1 and one from Week 2.</p>
+      <p><strong>Explica la causa — ¿por qué va tres semanas atrasado?</strong></p>
+      <ul class="plain">
+        <li>un paso del proveedor se pasó por alto</li>
+        <li>una prueba falló y nadie lo avisó</li>
+        <li>el plazo era demasiado ajustado desde el principio</li>
+      </ul>
+      <p><strong>Discrepa con respeto — ¿qué es injusto?</strong></p>
+      <ul class="plain">
+        <li>"I didn't know about the full delay — only part of it."</li>
+        <li>"I see it a bit differently: the supplier step was not my call."</li>
+        <li>"I should have flagged it earlier, but I wasn't the only one who knew."</li>
+      </ul>
+      <details>
+        <summary>English hint — only if you need it</summary>
+        <p><strong>Explain the cause — why is it three weeks behind?</strong></p>
+        <ul class="plain">
+          <li>one supplier step slipped through the cracks</li>
+          <li>a test failed and nobody flagged it</li>
+          <li>the timeline was too tight from the start</li>
+        </ul>
+        <p><strong>Disagree politely — what is unfair?</strong></p>
+        <ul class="plain">
+          <li>"I didn't know about the full delay — only part of it."</li>
+          <li>"I see it a bit differently: the supplier step was not my call."</li>
+          <li>"I should have flagged it earlier, but I wasn't the only one who knew."</li>
+        </ul>
+      </details>
+      <details style="margin-top:.75rem"><summary>Sample answer — only if you need it</summary><p>"I see it a bit differently. The delay comes down to one supplier step that nobody flagged. I knew part of this earlier and I should have said something — that's on me. But I wasn't the only one who knew."</p></details>
+    </div>
+    <div class="card">
+      <h3>The Two Versions</h3>
+      <p>You and a colleague tell different stories about why a delivery failed. The manager asks you both.</p>
+      <div class="goal"><span class="lab">Your goal:</span> Give your version clearly, disagree politely, and accept what is yours.</div>
+      <p class="must"><span class="lab">Must use:</span> at least one phrase from each week.</p>
+      <p><strong>Da tu versión — sigue estos cuatro pasos:</strong></p>
+      <ol>
+        <li><strong>En qué están de acuerdo:</strong>
+          <ul class="plain">
+            <li>la entrega falló</li>
+            <li>el cliente ya lo notó</li>
+            <li>hubo dos pasos sin revisar</li>
+          </ul>
+        </li>
+        <li><strong>En qué tú lo ves diferente:</strong>
+          <ul class="plain">
+            <li>quién debía revisar la entrega</li>
+            <li>cuándo se notó el problema</li>
+            <li>si se le avisó al cliente a tiempo</li>
+          </ul>
+        </li>
+        <li><strong>Acepta tu parte:</strong>
+          <ul class="plain">
+            <li>"I dropped the ball on my check."</li>
+            <li>"I should have flagged it earlier."</li>
+            <li>"That's on me."</li>
+          </ul>
+        </li>
+        <li><strong>Cierra con lo que sigue:</strong>
+          <ul class="plain">
+            <li>revisar la línea de tiempo juntos</li>
+            <li>hablar con el cliente hoy</li>
+            <li>cambiar el proceso de revisión</li>
+          </ul>
+        </li>
+      </ol>
+      <details>
+        <summary>English hint — only if you need it</summary>
+        <p><strong>Give your version — follow these four steps:</strong></p>
+        <ol>
+          <li><strong>What you agree on:</strong>
+            <ul class="plain">
+              <li>the delivery failed</li>
+              <li>the client already noticed</li>
+              <li>there were two steps unchecked</li>
+            </ul>
+          </li>
+          <li><strong>Where you see it differently:</strong>
+            <ul class="plain">
+              <li>who was supposed to check the delivery</li>
+              <li>when the problem was first noticed</li>
+              <li>whether the client was told on time</li>
+            </ul>
+          </li>
+          <li><strong>Accept your part:</strong>
+            <ul class="plain">
+              <li>"I dropped the ball on my check."</li>
+              <li>"I should have flagged it earlier."</li>
+              <li>"That's on me."</li>
+            </ul>
+          </li>
+          <li><strong>Close with what happens next:</strong>
+            <ul class="plain">
+              <li>review the timeline together</li>
+              <li>talk to the client today</li>
+              <li>change the review process</li>
+            </ul>
+          </li>
+        </ol>
+      </details>
+      <details style="margin-top:.75rem"><summary>Sample answer — only if you need it</summary><p>"Let me back up a second. I think we both agree the delivery failed, and the client already noticed. I see it a bit differently on who was supposed to check the delivery — that was my part, and I didn't do it. That's on me. But I don't think the client was told on time. So let's review the timeline together and talk to the client today."</p></details>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2.5rem">Pressure Ladder</h2>
+  <p class="sub">Someone reads a line. You answer calmly and use a phrase from the bank.</p>
+  <div class="grid ladder">
+    <div class="card">
+      <h3>They reject your concerns</h3>
+      <div class="rung r1"><b>Curious</b><span>“Interesting. Tell me more about the risk.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“I hear you, but we’re going ahead.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“We don’t have time for concerns.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+    <div class="card">
+      <h3>They learn you didn’t say it earlier</h3>
+      <div class="rung r1"><b>Curious</b><span>“When did you first notice this?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“I wish I’d known earlier.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“You should have told us weeks ago.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+    <div class="card">
+      <h3>They disagree about the cause</h3>
+      <div class="rung r1"><b>Curious</b><span>“That’s one view. What did you see?”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r2"><b>Firm</b><span>“I don’t think that’s what happened.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+      <div class="rung r3"><b>Sharp</b><span>“That’s not true.”</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="upgrade">
+  <h2>Upgrade Menu</h2>
+  <p class="sub">Which version is clearer or more natural? Decide first, then open it.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I have a few concerns about that approach.</div><div class="opt"><b>B</b>I have some preoccupations about that approach.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> “Preoccupation” looks like preocupación, but it is a false friend. In English, say “concerns”.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>Yes, but that is not possible.</div><div class="opt"><b>B</b>I see where you’re coming from, but that’s going to be difficult.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “Yes, but” sounds like a flat no. First show that you understand, then explain the problem.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I don’t agree with you.</div><div class="opt"><b>B</b>I see it a bit differently.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “A bit differently” keeps the disagreement about the view, not about the person. It is softer and still clear.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>Thanks for the heads-up.</div><div class="opt"><b>B</b>Thanks for the advice.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> “Advice” = consejo. For an early warning (aviso), say “heads-up”.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>I failed with the report.</div><div class="opt"><b>B</b>I dropped the ball on the report.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “Failed with” is a word-for-word translation. “Drop the ball” = you didn’t do something you were responsible for.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>Let me back up a second.</div><div class="opt"><b>B</b>Let me go back one second.</div></div>
+      <details><summary>Which one?</summary><p><strong>A.</strong> “Back up” is the natural phrase for going back to an earlier point to explain.</p></details>
+    </div>
+    <div class="card">
+      <div class="opts"><div class="opt"><b>A</b>Everybody forgot it.</div><div class="opt"><b>B</b>It slipped through the cracks.</div></div>
+      <details><summary>Which one?</summary><p><strong>B.</strong> “Slipped through the cracks” says nobody was watching it, without blaming one person.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="expressions">
+  <h2>Useful Expressions</h2>
+  <p class="sub">Two new ones. Add them to your bank.</p>
+  <div class="grid">
+    <div class="card expr">
+      <div class="row"><h3>I should have flagged it earlier.</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="I should have flagged it earlier. The test failed last week." aria-label="Listen">🔊</button></div>
+      <p class="es">Debí haberlo avisado antes.</p>
+      <div class="ex">“I should have flagged it earlier. The test failed last week.”</div>
+      <p class="easy"><b>Easy version:</b> I should have told you earlier.</p>
+    </div>
+    <div class="card expr">
+      <div class="row"><h3>Moving forward, I’ll…</h3><button class="spk" onclick="speakWord(this.dataset.say)" data-say="Moving forward, I'll check every file twice." aria-label="Listen">🔊</button></div>
+      <p class="es">De aquí en adelante, voy a…</p>
+      <div class="ex">“Moving forward, I’ll check every file twice.”</div>
+      <p class="easy"><b>Easy version:</b> From now on, I will…</p>
+    </div>
+  </div>
+</section>
+
+<section id="dialogue">
+  <h2>Model Dialogue</h2>
+  <p class="sub">About 30 seconds. Hover or tap the underlined words.</p>
+  <div class="dialogue">
+    <div class="line rosa"><b>Rosa</b><span class="t">Ken, I want to send the new process to the client next Monday.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line ken"><b>Ken</b><span class="t"><span class="tip" tabindex="0" data-tooltip="entiendo tu punto de vista">I see where you’re coming from</span>, but I have a few concerns about that approach.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line rosa"><b>Rosa</b><span class="t">Such as?</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line ken"><b>Ken</b><span class="t">Let me <span class="tip" tabindex="0" data-tooltip="back up = retroceder y explicar desde antes">back up</span> a second. Last week a test failed, and I should have <span class="tip" tabindex="0" data-tooltip="flag = avisar o señalar un problema">flagged</span> it earlier. I <span class="tip" tabindex="0" data-tooltip="drop the ball = fallar en algo que era tu responsabilidad">dropped the ball</span>.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line rosa"><b>Rosa</b><span class="t">Okay. So what does that mean for Monday?</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line ken"><b>Ken</b><span class="t">It <span class="tip" tabindex="0" data-tooltip="come down to = todo se reduce a">comes down to</span> one step we haven’t tested. The <span class="tip" tabindex="0" data-tooltip="knock-on effect = efecto en cadena">knock-on effect</span> is that the client sees any failure first. It <span class="tip" tabindex="0" data-tooltip="slip through the cracks = pasar desapercibido">slipped through the cracks</span> because nobody owned that test.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line rosa"><b>Rosa</b><span class="t">I <span class="tip" tabindex="0" data-tooltip="verlo un poco distinto = desacuerdo suave">see it a bit differently</span>. The client is already waiting.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line ken"><b>Ken</b><span class="t">Fair enough. <span class="tip" tabindex="0" data-tooltip="moving forward = de aquí en adelante">Moving forward</span>, can we test on Thursday and decide on Friday?</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+    <div class="line rosa"><b>Rosa</b><span class="t">Okay. Thanks for the <span class="tip" tabindex="0" data-tooltip="heads-up = aviso previo">heads-up</span>.</span><button class="spk" onclick="speakWord(this.previousElementSibling.textContent)" aria-label="Listen">🔊</button></div>
+  </div>
+</section>
+
+<section id="say">
+  <h2>Say It Out Loud</h2>
+  <p class="sub">Three prompts. We start the next session with these. Answer first, then open the sample.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>1. The rushed plan</h3>
+      <p>Your manager wants to rush a plan you think is risky. Push back and explain the problem.</p>
+      <details><summary>Sample answer</summary><p>“I see where you’re coming from, but I have a few concerns about that approach. It comes down to timing. The knock-on effect is that the client sees any problem first.”</p></details>
+    </div>
+    <div class="card">
+      <h3>2. The unnoticed mistake</h3>
+      <p>You made a mistake nobody has noticed. Report it, and say what you will do next.</p>
+      <details><summary>Sample answer</summary><p>“I should have flagged this earlier. I dropped the ball on the check. Moving forward, I’ll review every file twice.”</p></details>
+    </div>
+    <div class="card">
+      <h3>3. Two versions</h3>
+      <p>Two colleagues blame each other for a problem. Explain what happened and politely disagree.</p>
+      <details><summary>Sample answer</summary><p>“Let me back up a second. I see it a bit differently. It slipped through the cracks because nobody owned that step. Thanks for the heads-up. Now we can fix it.”</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function speakWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.9;
+  speechSynthesis.speak(utterance);
+}
+function mark(el) {
+  el.classList.toggle('used');
+  document.getElementById('n').textContent = document.querySelectorAll('.ph.used').length;
+}
+</script>
+
