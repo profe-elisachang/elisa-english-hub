@@ -158,6 +158,7 @@ async function scanLessons() {
         { filename: 'Pushing Back-Tougher Situations.html', date: '2026-12-03', title: 'Pushing Back: Tougher Situations' },        { filename: 'Explaining a Problem.html', date: '2026-12-08', title: 'Explaining a Problem ' },
         { filename: 'Explaining a Problem_ New Scenarios.html', date: '2026-12-10', title: 'Explaining a Problem: New Scenarios' },
         { filename: 'Reporting bad news / admitting a mistake.html', date: '2026-12-15', title: ' Reporting bad news / admitting a mistake' },
+        { filename: 'owning your part.html', date: '2026-12-17', title: 'admitting a mistake/ owning your part' },
 // 👆 在此上方添加新文章，記得加逗號！
         // 格式：{ filename: '檔名.html', date: 'YYYY-MM-DD', title: '標題（含emoji）' }
         // 假日通知範例：        { date: '2026-12-25', title: 'No Class', isHoliday: true },
